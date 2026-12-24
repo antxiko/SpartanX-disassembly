@@ -1,0 +1,2264 @@
+# Spartan X (Pony Canyon, 1985). Generado por work/notas.py a partir de work/notas/*.txt
+
+B 0x8580 ===== DIBUJOS PARA EL BASIC =====
+B 0x8800 ===== CUENTAS Y AZAR =====
+B 0x889a ===== LETRAS =====
+B 0x89a5 ===== MELODIAS ESCRITAS CON LETRAS =====
+B 0x8a39 ===== FIGURAS EN CASILLAS =====
+B 0x8bf7 ===== FIGURAS EN SPRITES =====
+B 0x8cb3 ===== EL FONDO DE DETRAS DEL TERCER ENEMIGO =====
+B 0x9000 ===== LA ENTRADA Y EL BUZON DEL BASIC =====
+B 0x90a2 ----- Seis bytes que nadie llama: esperar a que se apriete la barra -----
+B 0x90a8 ===== PARTITURAS =====
+B 0x919a ===== GAME OVER =====
+B 0x91d8 ===== MANDOS Y SPRITES =====
+B 0x9208 ===== EFECTOS DE SONIDO =====
+B 0x92d2 ===== EL MARCADOR =====
+B 0x93af VARIABLES DE LA PELEA. En la cinta llevan los valores de la ultima partida del que la grabo
+B 0x93fd ===== EMPIEZA UNA PARTIDA =====
+B 0x945d ===== UNA PELEA =====
+B 0x9531 ===== UN TURNO DE LA PELEA =====
+B 0x95e0 ===== LA VOLTERETA HACIA ATRAS =====
+B 0x9620 ===== EN EL SUELO =====
+B 0x97e5 ===== JACKIE CAE =====
+B 0x980d ===== AHORA EL ENEMIGO =====
+B 0x9840 ----- Piso 3: sale la muchacha y se acercan -----
+B 0x9877 ----- Pisos 1 y 2: escaleras arriba -----
+B 0x992d ----- El enemigo, tendido o levantandose -----
+B 0x9977 ----- En pie: se vuelve hacia Jackie y mide la distancia -----
+B 0x9a0f ----- El primero: punos y patadas -----
+B 0x9af5 ----- El segundo: agarra a Jackie -----
+B 0x9c64 ----- El tercero: la espada. Se dibuja en casillas, y la hoja es un sprite -----
+B 0x9e4a ----- El golpe del enemigo, a cobrar -----
+B 0x9e6f ===== PINTAR A JACKIE =====
+B 0x9f0b ===== EL GOLPE DE JACKIE, A COBRAR =====
+B 0xa0e5 ===== SONIDO DEL VUELO Y BARRA DE ENERGIA =====
+B 0xa180 ===== LA CALLE: LLEGAR SIN QUE LE ATROPELLEN =====
+B 0xa47d ----- La pantalla de las teclas de la calle -----
+B 0xa4c0 ----- La calle -----
+B 0xa52f ----- La pantalla de los golpes de la pelea -----
+B 0xa583 ----- Un paso de la calle -----
+B 0xa65f ----- Jackie en la calle -----
+B 0xa6f2 ----- Las motos -----
+B 0xa7dc ----- Atropellado -----
+B 0xa7fe ===== LA MUSICA DE LA PELEA =====
+B 0xaa00 FIGURAS: 128 bytes cada una, 32 x 32 puntos en 4 x 4 casillas, por filas
+B 0xb580 LA PORTADA. Ocupa el sitio de las figuras 17 y 18
+B 0xee00 DIBUJOS SUELTOS EN CASILLAS: ancho, alto y ocho bytes por casilla
+D 0x8ac6 0x8ac8 semilla La semilla del azar
+D 0x8ff0 0x8ff1 siguiente_alto El tramo por donde se seguira, byte alto: lo lee el BASIC con PEEK(RF)
+D 0x8ff1 0x8ff2 siguiente_bajo El tramo por donde se seguira, byte bajo
+D 0x8fff 0x9000 recado El recado para el BASIC: 255 seguir, 1 el disparo, 0 volver a la portada
+D 0x9003 0x9004 escena Cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+D 0x9072 0x9073 mando 0 cursores y barra, 1 joystick: lo pone la linea 130 del BASIC
+D 0x93af 0x93b1 record El record, en decenas
+D 0x93b1 0x93b3 puntos Los puntos, en decenas
+D 0x93b3 0x93b4 nivel La vuelta: sube en cada calle (LEVEL)
+D 0x93b4 0x93b5 piso El piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+D 0x93b5 0x93b6 extra_dada Si ya se ha dado la vida extra
+D 0x93b6 0x93b7 vidas Las vidas que quedan, contando la que se juega
+D 0x93b7 0x93b8 jackie_x La X de Jackie, en medias casillas
+D 0x93b8 0x93b9 jackie_y La Y de Jackie; 0x68 es el suelo
+D 0x93b9 0x93ba jackie_energia La energia de Jackie, de 0 a 0xC7
+D 0x93ba 0x93bb golpe_enemigo Lo que quita el golpe que tira el enemigo en este turno
+D 0x93bb 0x93bc jackie_lado Hacia donde mira Jackie: 1 derecha, FF izquierda
+D 0x93bc 0x93bd jackie_espalda El lado contrario al que mira
+D 0x93bd 0x93be turnos Cuantos turnos van
+D 0x93be 0x93bf ganada 0 pelea, 1 el enemigo acaba de caer, 2 Jackie sale
+D 0x93bf 0x93c0 paso_x Hacia donde iba andando: el salto sigue por ahi
+D 0x93c0 0x93c1 jackie_postura La figura de Jackie, sin contar el lado
+D 0x93c1 0x93c2 espada_baja La espada del tercero: 0 levantada, 1 horizontal
+D 0x93c2 0x93c3 jackie_figura La figura con el lado ya sumado
+D 0x93c3 0x93c4 salto Por donde va el salto; 0, no salta
+D 0x93c4 0x93c5 salto_pegado Si ya ha pegado en este salto
+D 0x93c5 0x93c6 jackie_tumbado Si Jackie esta en el suelo
+D 0x93c6 0x93c7 andar Por donde va el paso, de 0 a 3
+D 0x93c7 0x93c8 serie_punos Por donde va la serie de punetazos
+D 0x93c8 0x93c9 voltereta Por donde va la voltereta; 0, no da ninguna
+D 0x93c9 0x93ca agarrado 0 suelto, 1 cogido por el cuello, 2 levantado en vilo
+D 0x93ca 0x93cb golpe_jackie El golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+D 0x93cb 0x93cc enemigo_postura La figura del enemigo, sin contar el lado
+D 0x93cc 0x93cd sin_uso_93cc Un byte que nadie toca
+D 0x93cd 0x93ce enemigo_andar Por donde va el paso del enemigo, de 0 a 3
+D 0x93dc 0x93dd enemigo_x La X del enemigo, en medias casillas
+D 0x93dd 0x93de enemigo_y La Y del enemigo
+D 0x93de 0x93df bravura La fiereza: la mitad de la escena, mas 1
+D 0x93df 0x93e0 enemigo_lado Hacia donde mira el enemigo
+D 0x93e0 0x93e1 enemigo_energia La energia del enemigo
+D 0x93e1 0x93e2 enemigo_tope La energia con que empieza, y su tope
+D 0x93e2 0x93e3 distancia Lo que hay entre los dos, en medias casillas
+D 0x93e3 0x93e4 de_cara 1 si Jackie mira al enemigo
+D 0x93e4 0x93e5 tipo Que enemigo es: 0, 1 o 2, el piso menos 1
+D 0xa360 0xa361 km Lo que falta para llegar (DISTANCE)
+D 0xa361 0xa362 pasos Los pasos de la calle
+D 0xa362 0xa363 pasos_medios La mitad de los pasos: se cuenta y nadie lo lee
+D 0xa363 0xa365 arbol_dir El hueco del arbol que se mira
+D 0xa365 0xa366 indice El arbol, o la moto, que se mira
+D 0xa366 0xa367 barra_puesta Para que el disparo no se repita sin soltarlo
+D 0xa367 0xa368 pausa_motos Turnos hasta que pueda salir otra moto
+D 0xa84f 0xa851 voz1_dir Por donde va la voz 1
+D 0xa851 0xa852 voz1_tono La nota de la voz 1
+D 0xa852 0xa853 voz1_queda Cuadros que le quedan
+D 0xa853 0xa855 voz2_dir Por donde va la voz 2
+D 0xa855 0xa856 voz2_tono La nota de la voz 2
+D 0xa856 0xa857 voz2_queda Cuadros que le quedan
+D 0xa857 0xa858 una_octava 0, las notas suenan una octava mas graves
+D 0xa858 0xa85a musica_sigue Por donde sigue la musica en la proxima interrupcion
+D 0xa85a 0xa85c musica_vuelta A que trozo de la partitura se vuelve
+D 0x8580 0x86b4 rotulo_spartanx El rotulo スパルタンX en puntos (x, y), nueve trazos cerrados; lo lee la linea 180 del BASIC. Y = F0 levanta el lapiz, FF acaba
+D 0x86b4 0x86dc sala Las rayas de la sala de los tres pisos: techo, paredes, suelo y el borde de abajo (y = 143)
+D 0x86dc 0x86e8 esquina_fuera Lo que se borra de la sala, pintandolo de negro, donde va la escalera: pisos 1 y 2
+D 0x86e8 0x8762 escalera La escalera de la derecha: pisos 1 y 2
+D 0x8762 0x8768 zocalo_fuera El trozo de raya que tapa la mesa, borrado: solo en el piso 2
+D 0x8768 0x87f6 mesa La mesa con sus dos sillas, de amarillo: solo en el piso 2
+D 0x87f6 0x8800 carretera La carretera de la calle: un trapecio que la linea 150 rellena con PAINT
+F 0x8580 24
+D 0x89df 0x89fd tonos Los periodos de @ (silencio) y de A a N: dos octavas de do a si, sin sostenidos. A es el do central
+D 0x89fd 0x8a0b duraciones Las siete duraciones, en vueltas de espera
+F 0x89df w15
+F 0x89fd w7
+D 0x8d0c 0x8f70 letras Las letras, 8 bytes cada una, desde el espacio (0x8D10). De la b a la e, los cuatro trozos de la X grande de SPARTAN X; de la f a la i, cuatro hombrecitos
+F 0x8d0c 4,8
+D 0x8f70 0x8fee textos_portada JACKIE CHAN / IN / SPARTAN (con la X grande, bc encima de de) / COMPUTER DESIGN BY T.OTSUKA / COPYRIGHT / KIKAKU TOHO-TOWA
+F 0x8f70 3,11,1,3,2,1,3,2,1,3,10,1,3,27,1,3,30,1,3,16,1
+D 0x8fee 0x8ff0 resto_8fee Dos ceros
+D 0x8ff2 0x8fff resto_8ff2 Ceros
+D 0x9004 0x900d texto_good GOOD!
+D 0x900d 0x901b texto_very_good VERY GOOD!
+D 0x901b 0x902e texto_congraulations CONGRAULATIONS!, con esa errata
+D 0x902e 0x9038 texto_bonus BONUS
+D 0x9038 0x9072 textos_marcador ENERGY, F y E (lleno y vacio, los extremos de la barra), SCORE, HI-SCORE, FLOOR y CHAN
+F 0x9004 3,5,1
+F 0x900d 3,10,1
+F 0x901b 3,15,1
+F 0x902e 3,6,1
+F 0x9038 3,6,1,3,1,1,3,1,1,3,5,1,3,8,1,3,5,1,3,4,1
+D 0x9073 0x9093 efectos Cuatro golpes de sonido de ocho bytes: periodo (2), ruido, mezcla, volumen (10: envolvente), envolvente (2); el ultimo byte, su forma
+F 0x9073 8
+D 0x90a2 0x90a8 sin_uso_espera_barra call 0x909A / jr z,-5 / ret. No hay ni un salto ni un puntero a 0x90A2
+D 0x90a8 0x90e1 melodia_piso Piso superado, o calle: nota y duracion
+D 0x90e1 0x9104 melodia_empieza Antes de cada pelea y de cada calle
+D 0x9104 0x911b melodia_game_over Fin de la partida
+D 0x911b 0x919a melodia_nivel El tercer piso superado: la mas larga
+F 0x90a8 28,28,1
+F 0x90e1 34,1
+F 0x9104 22,1
+F 0x911b 32
+D 0x91cb 0x91d8 texto_game_over GAME OVER
+F 0x91cb 3,9,1
+D 0x93ce 0x93d6 alturas_salto Lo que cambia la Y en cada uno de los ocho turnos del salto: -20, -8, -3, -1, 1, 3, 8, 20
+D 0x93d6 0x93dc alturas_voltereta Los seis turnos de la voltereta: -18, -6, -2, 2, 6, 18
+D 0x93e5 0x93e8 tumbado_por_tipo La figura de cada enemigo en el suelo
+D 0x93e8 0x93eb recupera_por_tipo Lo que recupera en el suelo cada turno: 3, 4 y 3
+D 0x93eb 0x93fa danos Lo que quita cada golpe de Jackie a cada enemigo: cinco golpes por tres enemigos
+D 0x93fa 0x93fd dano_pisoton Lo que quita pisarlo en el suelo
+F 0x93eb 3
+D 0xa16c 0xa174 vuelo El efecto del vuelo: el tono lo cambia el programa
+F 0xa16c 8
+D 0xa17b 0xa180 ceros_a17b Cinco ceros
+D 0xa183 0xa1d9 textos_calle SCORE / HI-SCORE, SPARTAN X, LEVEL, DISTANCE, KM y JACKIE
+D 0xa1d9 0xa230 textos_teclas_calle SPARTAN X (la X, con las letras bc encima de de) entre hombrecitos, y ### KEY FUNCTION ###: SPACE=JUMP, LEFT, RIGHT
+D 0xa230 0xa2f0 textos_teclas_pelea La pantalla de los golpes de la pelea; sigue con el letrero de detras
+D 0xa2f0 0xa306 texto_hit_space HIT SPACE TO START
+D 0xa306 0xa313 texto_complete COMPLETE.
+F 0xa183 3,32,1,3,9,1,3,5,1,3,8,1,3,2,1,3,6,1
+F 0xa1d9 3,2,1,3,22,1,3,20,1,3,10,1,3,13,1
+F 0xa230 3,20,1,3,15,1,3,17,1,3,23,1,3,9,1,3,7,1,3,9,1,3,7,1,3,9,1,3,10,1,3,9,1,3,9,1
+F 0xa2f0 3,18,1
+F 0xa306 3,9,1
+D 0xa368 0xa36e motos_fase Las seis motos que caben, de 0 (libre) a 16; solo se usan cinco
+D 0xa36e 0xa374 motos_x La X de cada una
+D 0xa374 0xa37a motos_abre Lo que se abre cada una hacia un lado al acercarse
+D 0xa37a 0xa380 motos_lado Hacia que lado: 0 izquierda, 1 derecha
+D 0xa380 0xa388 arboles Ocho huecos, en dos filas de cuatro: 0 vacio, 1 a 4 un arbol de la izquierda cada vez mas cerca, 5 a 8 uno de la derecha
+D 0xa388 0xa398 motos_y La Y de cada una de las dieciseis fases de una moto
+D 0xa398 0xa39c salto_calle La Y de Jackie en los cuatro pasos del salto
+D 0xa39c 0xa39d resto_a39c El 0x80 que cerraria el salto: nadie lo lee, porque el paso 5 lo acaba
+D 0xa39d 0xa3b5 arboles_dibujo Los ocho pasos de los arboles: byte bajo del dibujo (0xEE00 y pico), columna y fila
+D 0xa3b5 0xa3cd posturas_derecha Las ocho figuras de la pantalla de los golpes, mirando a la derecha: figura, x + 9 e y - 1
+D 0xa3cd 0xa3e5 posturas_izquierda Las mismas, mirando a la izquierda
+D 0xa3e5 0xa3ed motor El sonido de la moto que se acerca: el programa cambia el tono y el volumen
+F 0xa39d 3
+F 0xa3b5 3
+F 0xa3cd 3
+F 0xa3e5 8
+D 0xa7fe 0xa800 resto_fuente_1 "H" y un retorno de carro: un resto del texto del programa
+D 0xa91b 0xa943 musica_a Voz 1 y voz 2, en parejas (periodo, cuadros)
+D 0xa943 0xa96b musica_b
+D 0xa96b 0xa977 musica_c El primer final
+D 0xa977 0xa983 musica_d El segundo
+D 0xa983 0xa9df musica_e La segunda parte
+D 0xa9df 0xa9f3 musica_f El cierre
+F 0xa91b 18,1,20,1
+F 0xa943 22,1,16,1
+F 0xa96b 8,1,2,1
+F 0xa977 8,1,2,1
+F 0xa983 62,1,28,1
+F 0xa9df 14,1,4,1
+D 0xa9f3 0xaa00 ceros_a9f3 Trece ceros, hasta la primera figura
+D 0xaa00 0xb580 figuras_jackie Figuras 00 a 16: Jackie mirando a la derecha
+F 0xaa00 32
+D 0xb608 0xb612 texto_borra Seis espacios, para tapar SILVIA
+D 0xb612 0xb648 textos_barcelona SPARTAN X / BARCELONA IN SPAIN / SILVIA, y HELP!
+D 0xb648 0xb65f melodia_raptor
+D 0xb65f 0xb66e melodia_socorro
+F 0xb608 3,6,1
+F 0xb612 3,9,1,3,18,1,3,6,1,3,5,1
+F 0xb648 23
+F 0xb65f 15
+D 0xb67c 0xb680 resto_fuente_2 "L", retorno de carro y "CL": otro resto del texto del programa
+D 0xb680 0xcc00 figuras_enemigos Figuras 19 a 3B: patadas de Jackie y los tres enemigos, mirando a la derecha
+D 0xcc00 0xe800 figuras_izquierda Figuras 3C a 77: las mismas del reves, y en el sitio de las que no van al reves, la puerta (53 y 54), Jackie atropellado (6C) y las motos (72 a 75)
+D 0xe800 0xee00 figuras_otras Figuras 78 a 83: Jackie de espaldas, Silvia, el cuadro, la armadura, la lampara y PONYCA; y 84 a 87, Jackie corriendo de espaldas
+D 0xee00 0xee0a arbol_1 1 x 1
+D 0xee0a 0xee1c arbol_2 1 x 2
+D 0xee1c 0xee4e arbol_3 2 x 3
+D 0xee4e 0xef10 arbol_4 4 x 6
+D 0xef10 0xef42 edificio_1 2 x 3
+D 0xef42 0xf004 edificio_2 4 x 6
+D 0xf004 0xf2c6 edificio_3 8 x 11
+D 0xf2c6 0xf2d0 resto_f2c6 Diez ceros. Justo detras, en 0xF2D0, se guarda el fondo que tapa el tercer enemigo
+F 0xb680 32
+F 0xcc00 32
+F 0xe800 32
+F 0xee00 2,8
+F 0xee0a 2,8
+F 0xee1c 2,16
+F 0xee4e 2,32
+F 0xef10 2,16
+F 0xef42 2,32
+F 0xf004 2,64
+L 0x8800 multiplica HL = HL x BC, a fuerza de sumas
+L 0x8818 divide BC = HL / DE, a fuerza de restas; en HL, lo que sobra
+L 0x8840 azar HL = un numero de 0 a HL-1. Con HL = 0 reinicia la semilla y da 0
+L 0x8867 por_de HL = HL x DE, bit a bit
+L 0x8872 por_a Ocho pasos de la multiplicacion, desplegados, uno por cada bit de A
+L 0x889a letrero Escribe letreros desde DE: color, x, y y las letras; C2, sigue otro; B5, se acabo
+L 0x88c0 letra Pinta la letra L en (B, C), en medias casillas, de color A. Suma 2 a B
+L 0x8978 color_4 Cuatro bytes de color en HL y pasa a la casilla de al lado
+L 0x8984 media_casilla Pinta A filas de DE corridas cuatro puntos: medio byte en cada casilla
+L 0x89a5 toca_melodia Toca el texto de DE: parejas de letra (nota) y cifra (duracion), hasta B5. El juego espera a que acabe
+L 0x8a0b nota Suena el periodo DE por el canal A mientras espera HL vueltas
+L 0x8a32 espera HL vueltas en balde, leyendo la memoria hacia abajo
+L 0x8a39 dibujo_suelto Pinta en la columna B y la fila C el dibujo de HL, de color A: ancho, alto y sus casillas
+L 0x8a6a tapa_dibujo Borra el hueco de ese mismo dibujo y le pone el color A
+L 0x8a95 por_256 HL = HL x 256
+L 0x8a9e mide_dibujo Saca de HL el ancho y el alto (B), y pone en DE el sitio de la VRAM
+L 0x8ac8 figura Pinta en casillas la figura L, de 4 x 4, en (B, C) medias casillas, de color A
+L 0x8b6c a_colores HL + 0x2000: de los dibujos a los colores
+L 0x8b71 baja_fila HL + 0x100: la fila siguiente
+L 0x8b75 baja_fila_menos_4 HL + 0xFC: la fila siguiente, cuatro bytes atras
+L 0x8b79 suma_32 HL + 32: cuatro casillas
+L 0x8b7d suma_8 HL + 8: la casilla de al lado
+L 0x8b82 cuarto Una casilla partida en cuatro: media fila arriba y media abajo
+L 0x8b97 colores_5 Cinco casillas de color a media altura
+L 0x8ba1 figura_corrida A media casilla de lado
+L 0x8bf7 figura_sprites Pone la figura L con cuatro sprites de 16 x 16: grupo DE (0, el de Jackie; 1, el otro...), en (B, C) puntos, de color A
+L 0x8c48 dos_sprites Y, X y color de dos sprites seguidos, en la fila C
+L 0x8c73 cuarto_sprite Copia cuatro medias columnas de la figura al dibujo del sprite
+L 0x8c92 suma_a_de DE = DE + BC
+L 0x8c96 numeros_sprite Escribe A, A+4, A+8 y A+12 cada cuatro bytes
+L 0x8ca7 dir_figura HL = 0xAA00 + 128 x HL
+L 0x8cb3 guarda_fondo Copia a 0xF2D0 las 4 filas de 5 casillas que va a tapar: el tercer enemigo no es un sprite
+L 0x8cd3 repone_fondo Lo contrario: vuelve a poner el fondo
+L 0x8cf4 sitio_fondo DE = la columna B (en medias casillas) y la fila C en la VRAM; HL queda en 0xF2D0
+L 0x9000 entrada USR(0) del BASIC: DEFUSR=&H9000, en la linea 120
+L 0x9093 deja_y_vuelve Apunta en el buzon por donde seguir (DE) y vuelve al BASIC, que pinta el fondo y llama ahi
+L 0x909a barra NZ si esta apretada la barra espaciadora
+L 0x919a game_over
+L 0x91d8 direccion A = hacia donde se aprieta, de 0 a 8, por el mando elegido
+L 0x91de disparo A = FF si se aprieta la barra o el boton 1
+L 0x91e4 sprite_nada La figura L del grupo 1 sin color
+L 0x91e5 sprite_enemigo La figura HL en el grupo 1, de color A
+L 0x91ea sprite_jackie La figura A en el grupo 0, siempre de color verde (2)
+L 0x91fb por_cuatro B = 4 x B
+L 0x9202 pitido Suena el periodo HL un rato de DE vueltas
+L 0x9208 suena_punetazo Un golpe al aire corto
+L 0x920d suena_patada Un golpe al aire mas largo
+L 0x9216 suena_golpe Uno de los dos ha dado
+L 0x921b suena_pisoton Un silbido que baja y otro que sube a la vez
+L 0x9239 suena_caida Una nota grave: algo cae al suelo
+L 0x9242 suena_brinco El de la patada y una espera
+L 0x924b suena_agarre
+L 0x924e efecto Ocho registros del PSG de una vez, de los que hay en HL
+L 0x926d un_registro
+L 0x9272 suena_por_los_aires Veinte notas cada vez mas graves: Jackie sale lanzado
+L 0x9284 suena_espada La del tercer enemigo: el mismo que la patada
+L 0x9286 suena_derrota Tres barridos seguidos: Jackie cae
+L 0x92b4 suena_victoria Tres barridos del grave al agudo: el enemigo cae
+L 0x92c7 azar_a A = un numero de 0 a A-1; Z si es 0
+L 0x92d2 suma_puntos Suma BC decenas y repinta
+L 0x92d9 marcador Vida extra, record, puntos, piso y vidas
+L 0x934e quita_musica Desengancha la musica y la deja lista para empezar
+L 0x9358 contrario A = el lado contrario: 1 da FF, FF da 1; 0 se queda en 0
+L 0x9361 numero_5 Escribe HL con cinco cifras y un 0 detras, desde la columna B
+L 0x9383 numero_2 Dos cifras
+L 0x938c cifra La cifra de HL que toca a DE
+L 0x93a3 espera_paso La espera de cada paso en los paseos
+L 0x93a6 espera_a HL vueltas, sin perder A
+L 0x93fd empieza Se llega con cada partida nueva
+L 0x941b otra_escena A la calle o al piso que toque
+L 0x9435 prepara_piso
+L 0x945d empieza_pelea Tambien se vuelve aqui al perder una vida, con la misma sala
+L 0x94ba figura_blanca La figura L en (B, C), de blanco
+L 0x94bf adornos_piso_3
+L 0x94e0 pinta_marcador
+L 0x9531 turno
+L 0x954b turno_sin_espera
+L 0x95e0 mira_voltereta
+L 0x9620 mira_mandos
+L 0x9678 anda A = la X y B = el paso, 1 o FF
+L 0x96b5 paga_y_agacha
+L 0x96cf punetazo Un brazo, guardia, el otro brazo, guardia: pega en un turno si y otro no
+L 0x96fd pinta_y_enemigo Pinta a Jackie con la figura A y le toca al enemigo
+L 0x9711 patada
+L 0x9741 patada_atras En dos turnos: se vuelve y pega
+L 0x9781 voltereta_atras Hacia el lado contrario al que mira
+L 0x97e5 pierde_vida
+L 0x980d turno_enemigo
+L 0x98cf premio
+L 0x992d enemigo_actua
+L 0x9977 enemigo_en_pie
+L 0x9a2d enemigo1_punetazo
+L 0x9a43 enemigo1_piensa
+L 0x9a6f enemigo1_distancia
+L 0x9a8d enemigo_a_tiro Vale para el primero y el segundo
+L 0x9ab0 enemigo_se_mueve
+L 0x9ac5 enemigo_anda A de 0x1E en adelante, hacia donde mira; menos, hacia atras
+L 0x9aef pinta_y_cobra Pinta al enemigo con la figura A y mira si su golpe llega
+L 0x9af5 enemigo2
+L 0x9b1a enemigo2_punetazo
+L 0x9b2a enemigo2_piensa
+L 0x9b57 enemigo2_distancia
+L 0x9b6c agarra
+L 0x9b8c por_el_cuello
+L 0x9bb2 lanza
+L 0x9c07 aprieta
+L 0x9c1c en_vilo
+L 0x9c4b en_vilo_sigue
+L 0x9c58 vaiven
+L 0x9c64 enemigo3
+L 0x9cb0 enemigo3_cerca A dos o tres
+L 0x9cd6 enemigo3_huye
+L 0x9d02 enemigo3_distancia
+L 0x9d2f enemigo3_pegado
+L 0x9d51 enemigo3_avanza
+L 0x9d58 enemigo3_lejos
+L 0x9d5e enemigo3_se_vuelve
+L 0x9d6f estocada_o_no
+L 0x9dc9 estocada_arriba Jackie esta en el aire
+L 0x9dfe enemigo3_ronda
+L 0x9e05 enemigo3_recula
+L 0x9e19 enemigo3_acomete
+L 0x9e27 enemigo3_mueve B, lo que se mueve
+L 0x9e31 enemigo3_pinta A, como lleva la espada
+L 0x9e4a cobra_golpe
+L 0x9e6f jackie_fuera Le saca de la pantalla. Cae en pinta_jackie con A = 208: pide la figura 208, que esta fuera de las figuras (0x1200, en la BIOS); no se ve
+L 0x9e74 pinta_jackie Con la figura A; hacia la izquierda, 60 mas alla
+L 0x9eaa suma_energia Energia de Jackie + B, sin pasar de 199 ni bajar de 0
+L 0x9ec1 le_duele Lo mismo, y con menos de 40 se cae
+L 0x9ed0 mueve_jackie X + B, si no se sale: de 3 a 0x35
+L 0x9ede mide La distancia entre los dos
+L 0x9ef2 encara NZ si Jackie mira hacia el enemigo
+L 0x9efd recorre Va casilla a casilla
+L 0x9f0b golpe_de_jackie
+L 0x9fb2 cobra_si_llega El golpe del enemigo: Jackie, en el suelo, sin agachar y a tres o cuatro
+L 0x9fce enemigo_fuera
+L 0x9fd3 pinta_enemigo Con la figura A
+L 0x9ffd hiere_enemigo Energia del enemigo + B, entre 0 y su tope
+L 0xa01e mueve_enemigo X + B, si no se sale: de 3 a 0x35
+L 0xa02c por_tipo A = la casilla de la tabla HL que toca a este enemigo
+L 0xa037 enemigo_encara NZ si el enemigo mira hacia Jackie
+L 0xa053 pinta_enemigo3 Guarda el fondo y le dibuja en casillas; aparte, la hoja de la espada
+L 0xa0a8 fondo_si_enemigo3 Repone el fondo, solo en el piso 3
+L 0xa0bf pasea_enemigo3 X + B
+L 0xa0e5 suena_vuelo A, el paso; 0 lo calla
+L 0xa0ef suena_paso
+L 0xa107 barra_energia El recuadro de abajo a la izquierda: 40 rayas de alto, una por cada 5
+L 0xa174 musica_al_principio La proxima interrupcion empezara la partitura desde el primer compas
+L 0xa180 calle
+L 0xa313 letreros_calle
+L 0xa324 cifras_calle Puntos, record, nivel, vidas y kilometros
+L 0xa3ed ruido_canal_c Un ruido por el canal C: el ruido D, durante HL vueltas
+L 0xa40f ficha_arbol HL = la ficha de tres bytes numero A
+L 0xa41a pinta_arbol
+L 0xa428 lee_ficha HL = el dibujo; B, la columna; C, la fila
+L 0xa431 borra_arbol
+L 0xa43f suma_indice HL + el numero de la moto
+L 0xa447 pinta_moto
+L 0xa47d teclas_calle
+L 0xa48e baila_teclas Jackie corre de espaldas y salta, para ensenar
+L 0xa4c0 empieza_calle
+L 0xa4dc sigue_calle Tambien al perder una vida: los kilometros no se pierden
+L 0xa4fd paso_calle
+L 0xa573 espera_golpes
+L 0xa583 paso_calle_2
+L 0xa59d llega_edificio
+L 0xa5ce mueve_arboles
+L 0xa65f mueve_jackie_calle
+L 0xa670 salta_calle
+L 0xa68c anda_calle
+L 0xa6f2 motos
+L 0xa6fd moto
+L 0xa749 moto_avanza
+L 0xa7d0 moto_siguiente
+L 0xa7dc atropello
+L 0xa800 cada_cuadro La llama la BIOS en cada interrupcion, desde H.TIMI
+L 0xa804 partitura Trozo a trozo. Cada llamada no vuelve hasta que el trozo se acaba, muchas interrupciones despues
+L 0xa85c detras_del_ff HL = el byte que sigue al FF
+L 0xa863 apunta_nota Mete en la ficha de la voz su nota y su duracion
+L 0xa86e trozo Toca a dos voces lo que hay en HL: voz 1 hasta FF, voz 2 hasta FF
+L 0xa888 cuadro_musica
+L 0xa8b5 cuadro_voz2
+L 0xa8e2 hasta_el_proximo
+L 0xa8e9 trozo_acabado A la instruccion que sigue a la llamada
+L 0xa8ed suena_voz La nota A en los registros D y D+1
+L 0xb580 portada USR1 del BASIC
+L 0xb59f escena_barcelona USR2 del BASIC: la escena que sale si nadie aprieta la barra
+L 0xb5c0 anda_el_raptor
+L 0xb5f9 grita
+L 0xb66e pinta_silvia La figura L en el grupo 0, blanca
+C 0x8800 guarda lo que toca
+C 0x8803 por cero?
+C 0x8804 B y C a cero a la vez
+C 0x8805 no: hay que sumar
+C 0x8807 entonces, 0
+C 0x880e DE = lo que se suma
+C 0x8810 una menos
+C 0x8811 cuenta en BC
+C 0x8813 ya estan todas
+C 0x8815 otra vez
+C 0x8816 hasta agotar BC
+C 0x8818 guarda A y DE
+C 0x881a entre cero: no hace nada, y BC se queda como estuviera
+C 0x881b los 16 bits de una vez
+C 0x881c divisor 0: a la salida
+C 0x881e entre 1?
+C 0x881f E = 1...
+C 0x8820 ...y D = 0
+C 0x8821 no es 1
+C 0x8823 entonces el cociente es el mismo numero
+C 0x8825 no sobra nada
+C 0x8828 y a la salida
+C 0x882a cuenta de cero
+C 0x882d 0 entre lo que sea, 0
+C 0x882e el dividendo a cero
+C 0x8831 una resta mas
+C 0x8832 sin acarreo para el sbc
+C 0x8833 quita DE
+C 0x8835 justo: acabado
+C 0x8837 aun cabe
+C 0x8839 se ha pasado: devuelve la ultima
+C 0x883a en HL queda el resto
+C 0x883b salta a la instruccion siguiente
+C 0x883d repone
+C 0x8840 guarda todo menos HL
+C 0x8844 la semilla de la vez anterior
+C 0x8847 por 15625
+C 0x884a semilla x 15625
+C 0x884d menos 1
+C 0x884e y es la semilla nueva
+C 0x8851 se usa solo su byte alto
+C 0x8852 0 a 255
+C 0x8854 el tope que pedian
+C 0x8855 DE = tope
+C 0x8857 no es cero
+C 0x8859 azar(0): semilla a cero
+C 0x885d byte alto x tope
+C 0x8860 y otra vez el byte alto: queda entre 0 y tope-1
+C 0x8867 BC = lo que se suma
+C 0x8869 empieza en cero
+C 0x886c los ocho bits altos, si hay
+C 0x886d si D es cero, se ahorra ocho pasos
+C 0x886e la parte alta del multiplicador
+C 0x8871 y los ocho bajos
+C 0x8872 bit 7
+C 0x8874 con el bit a cero, no se suma
+C 0x8876 con el bit a uno, si
+C 0x8877 bit 6
+C 0x887c bit 5
+C 0x8881 bit 4
+C 0x8886 bit 3
+C 0x888b bit 2
+C 0x8890 bit 1
+C 0x8895 bit 0
+C 0x8897 el ultimo bit a cero
+C 0x889c el bucle empieza sumando 1
+C 0x889e el color
+C 0x889f 0xF370 es de este juego; el BASIC la puso a cero
+C 0x88a0 el color con que se dibuja
+C 0x88a4 B = x, en medias casillas
+C 0x88a6 C = y, en medias casillas
+C 0x88a8 DE vuelve a ser el texto
+C 0x88a9 la letra
+C 0x88ad el color con que se dibuja
+C 0x88b0 la pinta y avanza
+C 0x88b5 C2: empieza otro letrero
+C 0x88b7 color, x e y de otro
+C 0x88b9 B5: el ultimo
+C 0x88bb otra letra
+C 0x88c0 guarda todo; el color, dos veces
+C 0x88c5 ocho bytes por letra
+C 0x88c8 0x8C10 + 8 x 0x20 = 0x8D10: las letras empiezan en el espacio
+C 0x88cd C / 2: la fila
+C 0x88d3 256 bytes por fila de casillas
+C 0x88d8 B / 2: la columna
+C 0x88dd ocho bytes por casilla
+C 0x88e1 HL = donde cae en los dibujos de la VRAM
+C 0x88e4 en x impar cae entre dos casillas
+C 0x88e8 en y impar, entre dos filas
+C 0x88ec en su sitio justo: ocho bytes seguidos
+C 0x88f0 el dibujo
+C 0x88f4 y a la tabla de colores
+C 0x88fb el color, de una vez
+C 0x8900 A MEDIA CASILLA DE ALTO: media letra abajo de una casilla
+C 0x8906 las cuatro filas de arriba
+C 0x890f la casilla de debajo
+C 0x8913 las otras cuatro filas de la letra
+C 0x891b ahora los colores de las dos mitades
+C 0x8925 la mitad de abajo
+C 0x8930 A MEDIA CASILLA DE LADO
+C 0x8935 ocho filas partidas entre dos casillas vecinas
+C 0x893d 16 bytes de color: las dos casillas
+C 0x8948 A MEDIA CASILLA DE LADO Y DE ALTO: cuatro casillas
+C 0x894e cuatro filas arriba
+C 0x8957 y cuatro abajo
+C 0x895d los colores de las cuatro
+C 0x8967 0xEC = de vuelta a la fila de abajo
+C 0x8971 repone, y B avanza una letra
+C 0x8980 ocho bytes mas alla
+C 0x8984 A pasa al otro juego de registros: es la cuenta
+C 0x8985 lo que ya habia a la izquierda
+C 0x8988 se conserva su mitad
+C 0x898b guarda el byte del dibujo para reponerlo
+C 0x898c gira medio byte: entra la mitad izquierda
+C 0x898e C = la otra mitad, para la casilla de al lado
+C 0x898f el dibujo, como estaba
+C 0x8991 la casilla de la izquierda
+C 0x8995 ocho bytes mas alla
+C 0x8998 la de la derecha: lo que hubiera ahi se pierde
+C 0x899b BC valia 8: vuelve atras 7
+C 0x899f la fila siguiente
+C 0x89a0 una menos
+C 0x89a9 la nota
+C 0x89aa B5: fin
+C 0x89ae salida que comparten muchas rutinas: repone BC, DE, HL y A
+C 0x89b3 @ es 0, A es 1, B es 2...
+C 0x89b5 dos bytes por nota
+C 0x89b9 la tabla de tonos
+C 0x89bd BC = el periodo para el PSG
+C 0x89c3 la cifra
+C 0x89c4 0 a 6
+C 0x89ca la tabla de duraciones
+C 0x89d2 DE = el periodo
+C 0x89d3 la nota, ese rato
+C 0x89d6 un silencio de 0x200 vueltas entre nota y nota
+C 0x89dc la pareja siguiente
+C 0x8a0b guarda lo que toca
+C 0x8a0e registro 0: el tono, byte bajo
+C 0x8a12 registro 1: el alto
+C 0x8a17 registro 7 = BE: solo tono, y solo el canal A
+C 0x8a1e registro 8: a todo volumen
+C 0x8a24 mientras, el programa parado
+C 0x8a27 y calla
+C 0x8a32 lee por perder tiempo
+C 0x8a3d lee el ancho y el alto y calcula el sitio
+C 0x8a43 una fila de casillas
+C 0x8a4d la tabla de colores
+C 0x8a50 toda la fila de un color
+C 0x8a53 los bytes de cada fila
+C 0x8a5b una fila mas abajo
+C 0x8a5f el dibujo avanza
+C 0x8a67 repone y vuelve
+C 0x8a71 HL = el sitio en la VRAM
+C 0x8a75 los bytes de cada fila
+C 0x8a79 a cero
+C 0x8a81 los bytes de cada fila
+C 0x8a85 el color con que se dibuja
+C 0x8a88 y el color
+C 0x8a8c la fila de debajo
+C 0x8a90 las filas que tenga
+C 0x8a95 ocho doblados
+C 0x8a9d y vuelve
+C 0x8a9e el color con que se dibuja
+C 0x8aa4 256 bytes por fila
+C 0x8aa5 fila x 256
+C 0x8aac ocho por columna
+C 0x8ab0 fila y columna juntas
+C 0x8ab1 DE = el sitio en los dibujos
+C 0x8ab3 el ancho
+C 0x8ab5 el alto
+C 0x8abb las casillas de ancho
+C 0x8abe por ocho: los bytes de cada fila
+C 0x8ac1 los bytes de cada fila
+C 0x8acc el color con que se dibuja
+C 0x8acf HL = 0xAA00 + 128 x figura
+C 0x8ad3 la fila
+C 0x8ad9 C / 2 filas, por 256
+C 0x8add B / 2 columnas, por 8
+C 0x8ade la columna
+C 0x8ae7 HL = el sitio en los dibujos
+C 0x8ae9 DE = el sitio, HL = la figura
+C 0x8aea en x impar?
+C 0x8aec a media casilla de lado: aparte
+C 0x8aef en y impar?
+C 0x8af1 y a media de alto, tambien
+C 0x8af3 en su sitio: cuatro filas de 32 bytes
+C 0x8af9 cuatro casillas de golpe
+C 0x8afc los puntos
+C 0x8b00 y su color
+C 0x8b06 el color con que se dibuja
+C 0x8b0d 256 mas: la fila de abajo
+C 0x8b12 la fila siguiente del dibujo
+C 0x8b16 cuatro veces
+C 0x8b18 repone los registros y vuelve
+C 0x8b1b A MEDIA CASILLA DE ALTO
+C 0x8b1f cuatro filas
+C 0x8b23 de cuatro casillas
+C 0x8b2b cuatro bytes
+C 0x8b2e la mitad de arriba
+C 0x8b33 y la de abajo, una fila mas alla
+C 0x8b36 HL = la figura
+C 0x8b3a sus otros cuatro bytes
+C 0x8b3b en la casilla de abajo
+C 0x8b3f los colores de las dos mitades
+C 0x8b42 sus colores
+C 0x8b4b 252 mas alla: la parte de arriba de la casilla de abajo
+C 0x8b55 la casilla de al lado
+C 0x8b5a ocho bytes: la casilla siguiente
+C 0x8b5e cuatro casillas
+C 0x8b62 cuatro casillas atras y una fila abajo
+C 0x8b67 cuatro filas
+C 0x8b86 cuatro filas de puntos, partidas
+C 0x8b8a la fila de debajo
+C 0x8b8f las otras cuatro
+C 0x8b93 y la casilla siguiente
+C 0x8b9e cinco: la figura corrida ocupa una mas
+C 0x8ba2 y de alto?
+C 0x8ba4 las dos cosas
+C 0x8ba6 cuatro filas
+C 0x8bab 32 bytes corridos medio byte
+C 0x8bad 32 filas de puntos: cuatro casillas
+C 0x8bb1 el color con que se dibuja
+C 0x8bb4 los colores
+C 0x8bb7 40 bytes de color: cinco casillas
+C 0x8bbe la fila de abajo
+C 0x8bc2 cuatro filas de casillas
+C 0x8bc7 y tambien a media altura
+C 0x8bcd cuatro filas de cuatro casillas partidas en cuatro
+C 0x8bd0 primera casilla
+C 0x8bd3 segunda
+C 0x8bd6 tercera
+C 0x8bd9 cuarta
+C 0x8be0 el color con que se dibuja
+C 0x8be3 los colores de arriba
+C 0x8be6 vuelve a la fila de debajo
+C 0x8bea y los de abajo
+C 0x8bee la fila de abajo
+C 0x8bf2 cuatro
+C 0x8bf4 a la salida comun
+C 0x8bfd 16 dibujos por grupo
+C 0x8c02 DE = 16 x grupo
+C 0x8c05 HL = la figura
+C 0x8c0b los numeros de dibujo, en la tabla de sprites
+C 0x8c0f DE = donde va el numero de dibujo
+C 0x8c10 ocho bytes por dibujo
+C 0x8c15 0x3800: los dibujos de los sprites
+C 0x8c19 DE = donde van los puntos
+C 0x8c1d apunta los cuatro numeros: n, n+4, n+8 y n+12
+C 0x8c21 el cuarto de arriba a la izquierda
+C 0x8c24 cuarto 0
+C 0x8c27 su mitad derecha, una casilla mas alla
+C 0x8c2a cuarto 1
+C 0x8c2d el de abajo a la izquierda
+C 0x8c30 cuarto 2
+C 0x8c33 y su mitad derecha
+C 0x8c36 cuarto 3
+C 0x8c3a la tabla de sprites
+C 0x8c40 los dos de arriba
+C 0x8c43 y los dos de abajo, 16 puntos mas abajo
+C 0x8c46 a la salida comun
+C 0x8c48 tres copias del color
+C 0x8c4b la Y
+C 0x8c4c el primero de los dos
+C 0x8c50 la X
+C 0x8c54 el dibujo ya esta puesto
+C 0x8c57 el color
+C 0x8c5b el de al lado: la misma Y
+C 0x8c5c el segundo
+C 0x8c60 16 puntos a la derecha
+C 0x8c61 16 puntos mas a la derecha
+C 0x8c69 y el color
+C 0x8c6d la fila de abajo, para la proxima
+C 0x8c6e 16 puntos mas abajo
+C 0x8c74 DE + BC: el cuarto que toca
+C 0x8c77 dos casillas de la columna, y las dos de la de al lado
+C 0x8c7f ocho bytes
+C 0x8c84 ocho bytes mas alla en la VRAM
+C 0x8c87 en el sprite va por columnas
+C 0x8c8a 16 mas alla en la figura: dos casillas
+C 0x8c8e cuatro trozos
+C 0x8c97 el numero de dibujo
+C 0x8c9f al acabar el grupo
+C 0x8ca1 multiplo de 16: los cuatro puestos
+C 0x8ca7 siete doblados: por 128
+C 0x8cae la figura 0
+C 0x8cb7 el sitio en la VRAM y en la memoria
+C 0x8cbd 40 bytes: cinco casillas
+C 0x8cc0 de la VRAM a la memoria
+C 0x8ccd cuatro filas
+C 0x8cce cuatro filas de casillas
+C 0x8cda HL = lo guardado
+C 0x8ce1 de la memoria a la VRAM
+C 0x8ce5 la fila siguiente
+C 0x8cef las cuatro
+C 0x8cf6 fila x 256
+C 0x8cf7 256 por fila
+C 0x8cfb columna x 8
+C 0x8d06 justo donde acaba el programa
+C 0x8d09 cuatro filas
+C 0x9000 a empezar una partida
+C 0x9093 0x8FF0: RF en el BASIC
+C 0x9096 primero el byte alto, que es como lo junta la linea 170
+C 0x909a sobra: lo pisa la siguiente
+C 0x909b 0: la barra
+C 0x909d la BIOS: GTTRIG
+C 0x90a0 Z si no esta apretada
+C 0x919b las escenas, a cero
+C 0x919e tres huecos
+C 0x91a1 la melodia, entera
+C 0x91a4 suena y espera
+C 0x91a7 GAME OVER
+C 0x91aa y el letrero
+C 0x91ad 1 en el recado: si se aprieta la barra...
+C 0x91af el recado para el BASIC: 255 seguir, 1 el disparo, 0 volver a la portada
+C 0x91b2 255 esperas
+C 0x91b4 el disparo solo vale con la barra
+C 0x91b7 ...el BASIC vuelve a preguntar el mando y empieza otra
+C 0x91bc un rato
+C 0x91bf hasta 255
+C 0x91c1 nadie: 0, y a la portada
+C 0x91c2 el recado para el BASIC: 255 seguir, 1 el disparo, 0 volver a la portada
+C 0x91c5 la proxima vez, desde el principio
+C 0x91c8 vuelve al BASIC
+C 0x91d8 0 cursores y barra, 1 joystick: lo pone la linea 130 del BASIC
+C 0x91db la BIOS: GTSTCK
+C 0x91de 0 cursores y barra, 1 joystick: lo pone la linea 130 del BASIC
+C 0x91e1 la BIOS: GTTRIG
+C 0x91e4 color 0: no se ve
+C 0x91e5 el grupo 1: sprites 4 a 7
+C 0x91e8 comparte lo que sigue
+C 0x91ea el grupo 0: sprites 0 a 3
+C 0x91ed la figura
+C 0x91f0 verde
+C 0x91f3 B, de medias casillas a puntos
+C 0x91f6 cuatro sprites
+C 0x9203 suena por el canal A
+C 0x9208 el primer efecto de la tabla
+C 0x920e respeta A
+C 0x9211 el tercero
+C 0x9216 el segundo
+C 0x921b empieza en 1500
+C 0x921f cinco vueltas nada mas
+C 0x9222 el que va hacia el grave
+C 0x9226 y su espejo: 3000 menos ese
+C 0x9229 el espejo
+C 0x922e un poco mas largo
+C 0x9233 hasta 2048
+C 0x9236 otra pareja de notas
+C 0x9239 periodo 3000...
+C 0x923c ...3000 vueltas
+C 0x9242 primero, el soplido
+C 0x9245 el turno en que se arranca dura mas
+C 0x924b el cuarto efecto
+C 0x924e 0 y 1: el tono del canal A
+C 0x924f canal A, byte bajo
+C 0x9253 byte alto
+C 0x9256 6 a 8: el ruido, la mezcla y el volumen
+C 0x9258 periodo del ruido
+C 0x925c mezcla de tono y ruido
+C 0x9260 volumen del canal A
+C 0x9263 11 y 12: lo que dura la envolvente
+C 0x9265 envolvente, byte bajo
+C 0x9269 byte alto
+C 0x926c 13: su forma, y ahi arranca
+C 0x926f A = el registro, E = el valor
+C 0x9272 veinte
+C 0x9274 desde el periodo 250
+C 0x9277 300 vueltas cada nota
+C 0x927d de 10 en 10
+C 0x9280 mas grave
+C 0x9281 las veinte
+C 0x9284 no tiene uno suyo
+C 0x9286 del periodo 50 al 149
+C 0x9289 500 vueltas cada nota
+C 0x9291 hasta 150
+C 0x9293 sube el periodo: baja la nota
+C 0x9295 del 100 al 199
+C 0x92a0 hasta 200
+C 0x92a4 del 150 al 249
+C 0x92af hasta 250
+C 0x92b4 tres veces
+C 0x92b6 del periodo 1000 al 255
+C 0x92b9 30 vueltas: muy deprisa
+C 0x92c0 mientras quede byte alto
+C 0x92c4 tres barridos
+C 0x92c8 el tope
+C 0x92ca HL = el tope
+C 0x92cb sorteo
+C 0x92ce cabe en un byte
+C 0x92d0 Z: ha salido cero
+C 0x92d2 los puntos, en decenas
+C 0x92d5 cada decena es un 10 en pantalla
+C 0x92d6 los puntos, en decenas
+C 0x92d9 si ya se ha dado la vida extra
+C 0x92dc solo hay una vida extra en la partida
+C 0x92dd ya esta dada
+C 0x92df los puntos, en decenas
+C 0x92e2 1000 decenas: 10.000 puntos
+C 0x92e8 no llega
+C 0x92ea solo una vez
+C 0x92ec si ya se ha dado la vida extra
+C 0x92ef las vidas que quedan, contando la que se juega
+C 0x92f2 una vida mas
+C 0x92f3 las vidas que quedan, contando la que se juega
+C 0x92f6 un pitido largo
+C 0x92fc suena
+C 0x92ff los puntos, en decenas
+C 0x9302 el record, en decenas
+C 0x9307 mas que el record?
+C 0x9309 los puntos, en decenas
+C 0x930c no se ha batido
+C 0x930e entonces es el record
+C 0x9311 los puntos
+C 0x9314 amarillo claro
+C 0x9316 cinco cifras y el cero
+C 0x9319 y el record, 48 medias casillas a la derecha
+C 0x9321 el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x9327 el piso
+C 0x932a blanco
+C 0x932c con dos cifras
+C 0x932f las vidas que quedan, contando la que se juega
+C 0x9332 E = las vidas
+C 0x9333 las vidas: cuatro huecos
+C 0x9337 le toca a una vida?
+C 0x9338 los que sobran, en blanco (color 0)
+C 0x933a esta ya no la tiene
+C 0x933c los demas, en azul claro (7)
+C 0x9340 0x66 a 0x69: cuatro hombrecitos distintos
+C 0x9344 un hombrecito
+C 0x9349 cuatro
+C 0x934b los cuatro huecos
+C 0x934e sin interrupciones mientras
+C 0x934f un ret en el gancho H.TIMI (0xFD9F)
+C 0x9354 y otra vez con interrupciones
+C 0x9355 la proxima vez, desde el primer compas
+C 0x935a 0: ninguno
+C 0x935d 1 da FF
+C 0x935e y FF, 1
+C 0x9364 el 0 fijo, diez medias casillas mas alla
+C 0x9366 diez medias casillas: cinco letras
+C 0x9369 "0"
+C 0x936c siempre un cero: los puntos van de diez en diez
+C 0x9371 decenas de millar
+C 0x9374 la primera cifra
+C 0x9377 millares
+C 0x937a la segunda
+C 0x937d centenas
+C 0x9380 la tercera
+C 0x9386 las decenas
+C 0x9389 unidades
+C 0x938e entre DE
+C 0x9391 HL = el cociente
+C 0x9393 el resto de dividir entre 10
+C 0x9396 y su resto
+C 0x9399 0x30: de numero a letra
+C 0x939c el codigo de la letra
+C 0x939e la pinta
+C 0x93a3 la espera de los paseos: 20.000 vueltas
+C 0x93a7 lee por perder tiempo
+C 0x93ab hasta cero
+C 0x93fd SCREEN 2, en blanco
+C 0x9400 sin sprites
+C 0x9403 y en silencio
+C 0x9406 cero puntos
+C 0x9409 los puntos, en decenas
+C 0x940c sin vida extra
+C 0x940d si ya se ha dado la vida extra
+C 0x9410 la escena 0: la siguiente sera la primera calle
+C 0x9413 nivel 0: la calle lo sube a 1
+C 0x9416 tres vidas
+C 0x9418 las vidas que quedan, contando la que se juega
+C 0x941b cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+C 0x941e una mas
+C 0x941f cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+C 0x9422 las escenas van de cuatro en cuatro
+C 0x9423 A = 0 a 3
+C 0x9426 0, la calle; 1 a 3, los pisos
+C 0x9429 es un piso
+C 0x942b en cada calle...
+C 0x942e ...sube el nivel
+C 0x942f la vuelta: sube en cada calle (LEVEL)
+C 0x9432 a la calle
+C 0x9435 del piso 1, 2 o 3...
+C 0x9436 ...al enemigo 0, 1 o 2
+C 0x9439 cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+C 0x943c la mitad de la escena
+C 0x943e mas 1: cuanto mas alta, menos perdona
+C 0x943f la fiereza: la mitad de la escena, mas 1
+C 0x9442 cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+C 0x9445 desde la escena 15...
+C 0x9447 ...la energia ya es la maxima
+C 0x9449 8 por cada escena
+C 0x944c mas 100
+C 0x944e hasta 200
+C 0x9450 no llega a 200
+C 0x9452 200
+C 0x9454 la energia con que empieza, y su tope
+C 0x9457 seguira en 0x945D, cuando el BASIC haya pintado la sala
+C 0x945a al BASIC, a que pinte la sala
+C 0x945d energia al maximo: 199
+C 0x945f la energia de Jackie, de 0 a 0xC7
+C 0x9462 los dos, con los pies en el suelo
+C 0x9464 la Y de Jackie; 0x68 es el suelo
+C 0x9467 la Y del enemigo
+C 0x946a Jackie, a la izquierda, junto a la puerta
+C 0x946c la X de Jackie, en medias casillas
+C 0x946f mirando a la derecha
+C 0x9471 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9474 y el enemigo, hacia la izquierda
+C 0x9476 el lado contrario al que mira
+C 0x9479 hacia donde mira el enemigo
+C 0x947d de los turnos (0x93BD) en adelante...
+C 0x9480 ...diecisiete variables a cero
+C 0x9482 una a una
+C 0x9485 las diecisiete
+C 0x9487 el enemigo, en la otra punta
+C 0x9489 la X del enemigo, en medias casillas
+C 0x948c con toda su energia
+C 0x948f la energia del enemigo
+C 0x9492 la puerta por la que se ha entrado
+C 0x9495 la figura 53: cerrada
+C 0x9498 la pinta
+C 0x949b el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x949e el 3 lleva otros adornos
+C 0x94a0 el piso 3 no tiene escalera
+C 0x94a2 la puerta de arriba, al final de la escalera
+C 0x94a5 la puerta de arriba
+C 0x94a8 el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x94ad en el piso 1 no hay lampara
+C 0x94af en el 2 cuelga una
+C 0x94b2 la figura 82, la lampara
+C 0x94b5 la lampara
+C 0x94ba F0: blanco sobre transparente
+C 0x94bc en casillas, no en sprites
+C 0x94bf el cuadro de la pared
+C 0x94c5 el cuadro
+C 0x94c8 la figura 81: una armadura
+C 0x94cc a la izquierda
+C 0x94cf y otra a la derecha
+C 0x94d1 la segunda armadura
+C 0x94d4 la figura 82
+C 0x94d8 una lampara
+C 0x94db y otra
+C 0x94dd la segunda lampara
+C 0x94e0 filas 19 a 23, la tabla de colores
+C 0x94e6 verde: la barra de energia
+C 0x94e8 color: verde sobre transparente
+C 0x94eb y la fila 23
+C 0x94f1 en rojo: por debajo de 40 se cae al suelo
+C 0x94f3 color: rojo sobre transparente
+C 0x94f6 abajo a la derecha
+C 0x94f9 la figura 83, con PONYCA
+C 0x94fc se dibuja con el A que quede: 80, rojo
+C 0x94ff los letreros
+C 0x9502 ENERGY, SCORE, HI-SCORE, FLOOR y CHAN
+C 0x9505 las cifras
+C 0x9508 la barra
+C 0x950b Jackie, en guardia
+C 0x950c la figura 0, y la barra llena
+C 0x950f la melodia de empezar
+C 0x9512 para el juego mientras suena
+C 0x9515 y ahora la musica de la pelea
+C 0x9516 C3: un salto en el gancho H.TIMI
+C 0x951b a la rutina que toca cada interrupcion
+C 0x9521 empieza la musica
+C 0x9522 el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x9525 el tercer enemigo no es un sprite
+C 0x9527 los otros dos se pintan en su turno
+C 0x9529 empieza con las rodillas dobladas
+C 0x952b la figura del enemigo, sin contar el lado
+C 0x952e y se dibuja en la pantalla
+C 0x9531 cuantas escenas van, contando las calles: 1 calle, 2 a 4 pisos, 5 calle...
+C 0x9534 hasta la escena 14, una espera que mengua
+C 0x9536 desde la 15, a toda velocidad
+C 0x9538 600 vueltas menos por escena
+C 0x953e lo que se ahorra
+C 0x9542 de 9000
+C 0x9548 el resto es lo que se espera
+C 0x954b y esto, siempre
+C 0x954e 6000 vueltas fijas
+C 0x9551 un turno mas
+C 0x9555 cuantos turnos van
+C 0x9558 de momento Jackie no pega
+C 0x9559 el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x955c su lado contrario
+C 0x9562 el lado contrario al que mira
+C 0x9565 le tienen cogido?
+C 0x9569 entonces no manda
+C 0x956c esta en el aire?
+C 0x9570 no salta
+C 0x9573 acaba de despegar
+C 0x9575 el turno del despegue
+C 0x9578 0x93CD + 1..8: la tabla del salto
+C 0x957f el paso siguiente
+C 0x9580 ocho pasos
+C 0x9584 y al suelo
+C 0x9585 por donde va el salto; 0, no salta
+C 0x9588 el sonido, mas grave en cada paso
+C 0x958b sigue hacia donde iba
+C 0x958f si no se sale de la sala
+C 0x9592 sube o baja
+C 0x9593 la Y de Jackie; 0x68 es el suelo
+C 0x9597 la Y de Jackie; 0x68 es el suelo
+C 0x959a un solo golpe por salto
+C 0x959e ya ha pegado: solo cae
+C 0x95a0 en el aire, con la direccion:
+C 0x95a3 abajo e izquierda...
+C 0x95a7 ...o abajo y derecha: patada
+C 0x95ab la figura de la patada en el aire
+C 0x95ad la pinta
+C 0x95b3 cuesta 15 de energia
+C 0x95b5 golpe 5
+C 0x95b9 arriba e izquierda...
+C 0x95bd ...o arriba y derecha: punetazo
+C 0x95c1 la figura del punetazo en el aire
+C 0x95c3 la pinta
+C 0x95c9 cuesta 10
+C 0x95cb golpe 4
+C 0x95cd el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x95d3 ya ha pegado
+C 0x95d5 si ya ha pegado en este salto
+C 0x95d8 le toca al enemigo
+C 0x95db encogido en el aire
+C 0x95dd y le toca al enemigo
+C 0x95e0 por donde va la voltereta; 0, no da ninguna
+C 0x95e4 no la da
+C 0x95e6 acaba de empezar
+C 0x95e8 el turno del despegue
+C 0x95eb 0x93D5 + 1..6
+C 0x95f3 seis pasos
+C 0x95f7 se acabo
+C 0x95f8 por donde va la voltereta; 0, no da ninguna
+C 0x95fe hacia la espalda
+C 0x9602 si no se sale de la sala
+C 0x9605 sube o baja
+C 0x9606 la Y de Jackie; 0x68 es el suelo
+C 0x960a la Y de Jackie; 0x68 es el suelo
+C 0x960d por donde va la voltereta; 0, no da ninguna
+C 0x9611 aun en el aire
+C 0x9613 cae agachado
+C 0x9615 y se acabo
+C 0x9618 las figuras 13, 14 y 15: dos turnos cada una
+C 0x961b a partir de la 13
+C 0x9620 0 pelea, 1 el enemigo acaba de caer, 2 Jackie sale
+C 0x9623 el enemigo acaba de caer
+C 0x9625 no
+C 0x9627 al turno siguiente, a salir
+C 0x9628 0 pelea, 1 el enemigo acaba de caer, 2 Jackie sale
+C 0x962e queda energia?
+C 0x9632 no: una vida menos
+C 0x9635 en el suelo?
+C 0x9639 no
+C 0x963b ya tiene 40
+C 0x9640 ya se tiene en pie
+C 0x9642 menos de 35: tendido
+C 0x9644 la figura 0D
+C 0x9646 y no puede hacer nada
+C 0x9648 de 35 a 39, incorporandose
+C 0x964b ya no esta tendido
+C 0x964e descansar le da 4 por turno
+C 0x9650 descansa
+C 0x9657 ya puede moverse:
+C 0x965a ARRIBA: salta
+C 0x965c no aprieta arriba
+C 0x965e puede pegar una vez
+C 0x965f si ya ha pegado en este salto
+C 0x9662 el primer paso del salto
+C 0x9664 por donde va el salto; 0, no salta
+C 0x9667 cuesta 20
+C 0x9669 y se encoge antes de saltar
+C 0x966b IZQUIERDA
+C 0x966d no
+C 0x966f sin pasar de la puerta
+C 0x9674 ya esta en el borde
+C 0x9676 un paso atras
+C 0x9678 suma el paso
+C 0x9679 la X de Jackie, en medias casillas
+C 0x967d si salta, seguira hacia ahi
+C 0x9680 y mira hacia ahi
+C 0x9683 su espalda, al otro lado
+C 0x9686 el lado contrario al que mira
+C 0x9689 el paso siguiente
+C 0x968d de cuatro
+C 0x9692 por donde va el paso, de 0 a 3
+C 0x9695 figuras 1 a 4
+C 0x9696 andar da 2 de energia
+C 0x9698 descansa andando
+C 0x969d DERECHA
+C 0x96a2 no
+C 0x96a4 sin salirse
+C 0x96a9 ya esta en el borde
+C 0x96ab un paso adelante
+C 0x96af ABAJO
+C 0x96b1 no
+C 0x96b3 agacharse cuesta 2 por turno
+C 0x96b8 la figura agachada
+C 0x96bc parado: si salta, saltara derecho
+C 0x96bd hacia donde iba andando: el salto sigue por ahi
+C 0x96c0 ARRIBA Y DERECHA
+C 0x96c5 no
+C 0x96c7 mirando a la derecha, es hacia delante
+C 0x96cc mirando a la izquierda, es hacia atras
+C 0x96cf por donde iba
+C 0x96d4 tras el segundo brazo...
+C 0x96d6 no es el tercero
+C 0x96d8 ...otra vez en guardia
+C 0x96dc un ciclo de cuatro turnos: A, 9, 8, 9
+C 0x96e0 por donde va la serie de punetazos
+C 0x96e4 figuras 8, 9 y A
+C 0x96e6 la 9 es solo la guardia
+C 0x96e8 en guardia no se pega
+C 0x96ea cuesta 5
+C 0x96ec paga
+C 0x96ef la pinta
+C 0x96f5 golpe 1
+C 0x96f7 el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x96fa le toca al enemigo
+C 0x96fd con lo que pida A
+C 0x9703 ABAJO Y DERECHA
+C 0x9708 no
+C 0x970a mirando a la derecha: patada
+C 0x970f mirando a la izquierda: patada hacia atras
+C 0x9711 solo desde la guardia
+C 0x9715 estaba en guardia
+C 0x9717 si no, este turno vuelve a ella
+C 0x971a un paso adelante
+C 0x971e avanza al pegar
+C 0x9721 cuesta 12
+C 0x9726 la pierna estirada
+C 0x9728 la pinta
+C 0x972e golpe 2
+C 0x9730 el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9736 ABAJO E IZQUIERDA
+C 0x9738 no
+C 0x973a lo mismo, al reves
+C 0x973f mirando a la izquierda, es hacia delante
+C 0x9741 la figura de Jackie, sin contar el lado
+C 0x9744 ya se ha vuelto
+C 0x9746 pega ya
+C 0x9748 o esta en guardia
+C 0x9749 empieza
+C 0x974b si no, a la guardia
+C 0x974e el primer turno, solo se vuelve
+C 0x9750 la figura 11
+C 0x9756 el enemigo tiene un turno para verlo
+C 0x9759 el segundo: un paso hacia atras
+C 0x975d retrocede al pegar
+C 0x9760 cuesta 15
+C 0x9765 y la pierna; queda mirando al otro lado
+C 0x9767 la pinta y se vuelve
+C 0x976d golpe 3
+C 0x976f el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9775 ARRIBA E IZQUIERDA
+C 0x9777 no
+C 0x9779 mirando a la izquierda, punetazo
+C 0x977e mirando a la derecha, voltereta
+C 0x9783 por donde va la voltereta; 0, no da ninguna
+C 0x9786 cuesta 20
+C 0x9788 agachado, para tomar impulso
+C 0x978b NADA de eso:
+C 0x978d la serie de punetazos, desde el principio
+C 0x9790 el disparo?
+C 0x9795 nada de nada
+C 0x9797 solo desde la guardia
+C 0x979a que es la figura 0
+C 0x979b esta en guardia
+C 0x97a1 PISOTON: cuesta 10
+C 0x97a3 paga
+C 0x97a6 agachado, mirando al suelo
+C 0x97ae el enemigo esta tendido?
+C 0x97b1 37 o mas: no
+C 0x97b3 el enemigo esta en pie: pisa el suelo
+C 0x97b5 y a menos de cuatro medias casillas
+C 0x97b8 encima justo tampoco vale
+C 0x97bd demasiado lejos
+C 0x97bf 30, 25 o 35, segun quien sea
+C 0x97c2 lo que quita
+C 0x97c6 se lo quita
+C 0x97c9 la figura del enemigo tendido, encogido
+C 0x97cf la siguiente
+C 0x97d0 el enemigo se encoge
+C 0x97d3 el silbido
+C 0x97d9 quieto y en guardia se recuperan 3
+C 0x97de el paso, desde el principio
+C 0x97df por donde va el paso, de 0 a 3
+C 0x97e2 en guardia, y le toca al enemigo
+C 0x97e5 tendido
+C 0x97e7 la pinta, con la barra vacia
+C 0x97ea sin musica
+C 0x97ed tres barridos hacia el grave
+C 0x97f0 una vida menos
+C 0x97f4 las vidas que quedan, contando la que se juega
+C 0x97fa las vidas que quedan, contando la que se juega
+C 0x97fe era la ultima
+C 0x9801 los dos, fuera de la pantalla
+C 0x9804 y al enemigo
+C 0x9807 y el fondo, si lo tapaba el tercero
+C 0x980a la misma pelea desde el principio
+C 0x980d si Jackie ha pegado, que se note
+C 0x9810 0 pelea, 1 el enemigo acaba de caer, 2 Jackie sale
+C 0x9813 el enemigo sigue en pie
+C 0x9815 aun no
+C 0x9818 un rato
+C 0x981e que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x9821 a la columna 0x23, al pie de la escalera
+C 0x9825 en el piso 3...
+C 0x9827 ...a la 0x1C, el centro
+C 0x9829 la X de Jackie, en medias casillas
+C 0x982c Jackie va solo hasta alli
+C 0x982f hacia la izquierda
+C 0x9831 esta a la derecha: vuelve
+C 0x9834 o hacia la derecha
+C 0x9839 ha llegado
+C 0x983c el tercero?
+C 0x983e en los pisos 1 y 2 sube la escalera
+C 0x9840 1: Jackie mira a la derecha
+C 0x9841 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9844 y va en guardia
+C 0x9847 ella sale por la derecha
+C 0x984b hasta donde esta el
+C 0x984d ha llegado
+C 0x984f cuatro pasos
+C 0x9853 el 3 repite el 1
+C 0x9857 figuras 7A, 7B y 7C
+C 0x985c blanca
+C 0x985e en los sprites del enemigo
+C 0x9867 la figura 7D: parada
+C 0x986f Jackie, con el brazo tendido
+C 0x9874 a cobrar
+C 0x9877 de espaldas
+C 0x9879 al pie de la escalera
+C 0x987c los sprites de Jackie
+C 0x9883 hasta arriba
+C 0x9885 arriba del todo
+C 0x9888 un paso si y otro no...
+C 0x988a paso impar: sigue en el mismo escalon
+C 0x988e ...sube un escalon
+C 0x9892 figuras 36 a 39, mas pequenas: se aleja
+C 0x9894 cuatro figuras
+C 0x9898 la pinta
+C 0x989e otro paso
+C 0x98a0 y por el rellano
+C 0x98a1 hasta la puerta
+C 0x98a3 delante de la puerta
+C 0x98a8 figuras 37 y 39
+C 0x98aa una y una
+C 0x98ae la pinta
+C 0x98b6 se para, de espaldas
+C 0x98b8 de espaldas
+C 0x98be tiende el brazo
+C 0x98c0 la figura 79
+C 0x98c3 la puerta
+C 0x98c6 la figura 54: abierta
+C 0x98c9 la pinta en la pared
+C 0x98cf sin musica
+C 0x98d2 100
+C 0x98d5 por el piso
+C 0x98db 100 x piso
+C 0x98de y por el nivel
+C 0x98e4 por el nivel
+C 0x98e7 piso 1: GOOD!
+C 0x98ea el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x98ed piso 2...
+C 0x98f1 ...VERY GOOD!
+C 0x98f6 piso 3: CONGRAULATIONS!
+C 0x98f9 lo escribe
+C 0x98fc BONUS
+C 0x9904 y la cifra
+C 0x9907 las cinco cifras y el cero
+C 0x990a la melodia corta
+C 0x990d el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x9910 en el piso 3...
+C 0x9914 ...la larga
+C 0x9917 mientras, todo parado
+C 0x991c al marcador
+C 0x991f un rato mas
+C 0x9924 fuera los dos
+C 0x992a al piso siguiente, o a la calle
+C 0x992d de momento no pega
+C 0x992e lo que quita el golpe que tira el enemigo en este turno
+C 0x9931 la energia del enemigo
+C 0x9934 con 40 o mas, esta en pie
+C 0x9936 si
+C 0x9938 el fondo, si es el tercero
+C 0x993b su figura en el suelo
+C 0x993e 0D, 32 o 25
+C 0x9942 la energia del enemigo
+C 0x9945 menos de 37: tendido
+C 0x9947 tendido
+C 0x9949 de 37 a 39: incorporandose, la figura anterior
+C 0x994a que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x994e el primero, dos figuras antes
+C 0x9951 la energia del enemigo
+C 0x9954 le queda algo?
+C 0x9955 aun respira
+C 0x9958 no: cae
+C 0x995b los barridos de victoria
+C 0x9961 se acabo la pelea
+C 0x9963 0 pelea, 1 el enemigo acaba de caer, 2 Jackie sale
+C 0x9966 ultimo turno
+C 0x9969 lo que recupera: 3, 4 o 3
+C 0x9970 sin pasar de su tope
+C 0x9973 y se queda donde esta
+C 0x9974 tendido no pega
+C 0x9977 la X de Jackie, en medias casillas
+C 0x997b el enemigo menos Jackie
+C 0x997f Jackie esta a su derecha
+C 0x9982 la distancia
+C 0x9985 una de cada cinco veces...
+C 0x9987 por eso tarda en volverse si se le salta por encima
+C 0x998c ...se vuelve hacia el
+C 0x998e hacia donde mira el enemigo
+C 0x9991 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9994 mira Jackie hacia el enemigo?
+C 0x9998 no: esta de espaldas
+C 0x999e lo mismo por el otro lado
+C 0x99a2 lo que hay entre los dos, en medias casillas
+C 0x99a5 una de cada cinco
+C 0x99ae hacia donde mira el enemigo
+C 0x99b1 el lado contrario al que mira
+C 0x99b6 1: Jackie le tiene de frente
+C 0x99b7 1 si Jackie mira al enemigo
+C 0x99ba recupera 2 por turno
+C 0x99bc sin pasar de su tope
+C 0x99bf el tercero va aparte
+C 0x99c4 su propio programa
+C 0x99c7 Jackie se prepara para un punetazo...
+C 0x99cc se prepara
+C 0x99ce ...o esta dando una patada
+C 0x99d0 ni una cosa ni la otra
+C 0x99d2 hacia aqui?
+C 0x99d6 mira para otro lado
+C 0x99d8 a tiro: tres o cuatro medias casillas
+C 0x99dd muy cerca
+C 0x99e1 muy lejos
+C 0x99e3 la figura de Jackie, sin contar el lado
+C 0x99e6 si es la patada...
+C 0x99e8 ...recula
+C 0x99eb si es el punetazo, casi siempre...
+C 0x99ee mas fiero cuanto mas alta la escena
+C 0x99f1 no lo ve venir
+C 0x99f3 ...una de cada dos...
+C 0x99f8 no se cubre
+C 0x99fa que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x99fe ...se agacha: el punetazo pasa por encima
+C 0x9a02 el segundo, la figura 31
+C 0x9a05 y este turno no hace mas
+C 0x9a08 el primero sigue aqui; el segundo, en 0x9AF5
+C 0x9a0c por su lado
+C 0x9a0f estaba con el puno atras?
+C 0x9a14 no
+C 0x9a16 mitad y mitad:
+C 0x9a18 cara o cruz
+C 0x9a1d PATADA: quita 20
+C 0x9a1f lo que quita el golpe que tira el enemigo en este turno
+C 0x9a22 la figura 19
+C 0x9a24 la pinta
+C 0x9a2a si llega
+C 0x9a2d PUNETAZO: quita 12
+C 0x9a2f lo que quita el golpe que tira el enemigo en este turno
+C 0x9a32 con un brazo o con el otro
+C 0x9a38 figuras 8 y A
+C 0x9a3a la pinta
+C 0x9a40 si llega
+C 0x9a43 Jackie en el suelo?
+C 0x9a47 no: Jackie esta en pie
+C 0x9a49 si: va hacia el
+C 0x9a4c hasta ponerse encima
+C 0x9a4d aun no ha llegado
+C 0x9a4f primero se para
+C 0x9a56 y le pisa
+C 0x9a58 la figura 10: agachado
+C 0x9a5b Jackie se encoge
+C 0x9a5d la figura 0E
+C 0x9a63 quita 25
+C 0x9a65 y puede ser lo ultimo
+C 0x9a6b se para
+C 0x9a6f lo que hay entre los dos, en medias casillas
+C 0x9a72 a cinco o mas: se acerca
+C 0x9a74 lejos
+C 0x9a76 a tres o cuatro: a tiro
+C 0x9a78 a tiro
+C 0x9a7a pegados: si Jackie esta en el suelo
+C 0x9a7f esta saltando
+C 0x9a81 cuantos turnos van
+C 0x9a84 32 turnos adelante y 32 atras
+C 0x9a86 0: recula
+C 0x9a89 FF: avanza
+C 0x9a8d casi siempre, y mas cuanto mas arriba
+C 0x9a93 no se decide
+C 0x9a95 y dos de cada tres veces
+C 0x9a9a tampoco
+C 0x9a9c si mira hacia Jackie
+C 0x9aa0 le da la espalda
+C 0x9aa2 el primero...
+C 0x9aa8 ...echa el puno atras: pegara en el turno siguiente
+C 0x9aaa preparado
+C 0x9aac el segundo, la figura 2F
+C 0x9aae preparado
+C 0x9ab0 un sorteo hasta su energia: cuanta menos, mas se para
+C 0x9ab8 de 10 a 29 recula; de 30 en adelante, avanza
+C 0x9aba que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x9abe el segundo no se para nunca: avanza
+C 0x9ac0 siempre adelante
+C 0x9ac2 el primero se queda en guardia
+C 0x9ac3 descansa
+C 0x9ac7 hacia donde mira el enemigo
+C 0x9acb adelante
+C 0x9acd del reves
+C 0x9ad1 por donde va el paso del enemigo, de 0 a 3
+C 0x9ad4 el paso siguiente
+C 0x9ad7 cuatro pasos
+C 0x9ada por donde va el paso del enemigo, de 0 a 3
+C 0x9add si no se sale de la sala
+C 0x9ae0 el primero, figuras 1 a 4
+C 0x9ae2 que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x9ae7 el primero
+C 0x9ae9 el segundo, 28 a 2B
+C 0x9aeb por donde va el paso del enemigo, de 0 a 3
+C 0x9aef la pinta
+C 0x9af2 y si pega, que se note
+C 0x9af5 ya le tiene cogido
+C 0x9af9 sigue con lo que hacia
+C 0x9afc la figura del enemigo, sin contar el lado
+C 0x9aff estaba preparado?
+C 0x9b01 no
+C 0x9b03 dos de cada tres, patada
+C 0x9b08 punetazo
+C 0x9b0a PATADA: quita 25
+C 0x9b0c lo que quita el golpe que tira el enemigo en este turno
+C 0x9b0f la figura 34
+C 0x9b11 la pinta
+C 0x9b17 si llega
+C 0x9b1a PUNETAZO: quita 15
+C 0x9b1c lo que quita el golpe que tira el enemigo en este turno
+C 0x9b1f la figura 2E
+C 0x9b21 la pinta
+C 0x9b27 si llega
+C 0x9b2a Jackie en el suelo?
+C 0x9b2e no: Jackie esta en pie
+C 0x9b30 lo que hay entre los dos, en medias casillas
+C 0x9b34 hacia el
+C 0x9b37 la figura del enemigo, sin contar el lado
+C 0x9b3a encima
+C 0x9b3c aun no se ha parado
+C 0x9b3e y le pisa
+C 0x9b45 Jackie, encogido
+C 0x9b4b quita 30
+C 0x9b4d y puede ser lo ultimo
+C 0x9b53 se para
+C 0x9b57 lo que hay entre los dos, en medias casillas
+C 0x9b5c lejos: se acerca
+C 0x9b61 a tiro: igual que el primero
+C 0x9b64 pegados, y Jackie en el suelo
+C 0x9b69 esta saltando
+C 0x9b6c 0 suelto, 1 cogido por el cuello, 2 levantado en vilo
+C 0x9b6f cogido por el cuello
+C 0x9b71 sigue apretando
+C 0x9b73 levantado en vilo
+C 0x9b76 cuantos turnos van
+C 0x9b79 ocho turnos si y ocho no
+C 0x9b7b todavia no toca
+C 0x9b7e ni en el ultimo de los ocho
+C 0x9b81 no le daria tiempo
+C 0x9b84 mitad y mitad
+C 0x9b89 en vilo
+C 0x9b8e 0 suelto, 1 cogido por el cuello, 2 levantado en vilo
+C 0x9b91 Jackie, justo delante
+C 0x9b95 hacia donde mira el enemigo
+C 0x9b98 una media casilla delante
+C 0x9b99 la X de Jackie, en medias casillas
+C 0x9b9c y de cara a el
+C 0x9ba2 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9ba5 un poco levantado
+C 0x9ba7 la Y de Jackie; 0x68 es el suelo
+C 0x9baa en el ultimo turno de los ocho...
+C 0x9bb0 ...le lanza
+C 0x9bb2 hacia donde mira el enemigo
+C 0x9bb6 la X de Jackie, en medias casillas
+C 0x9bb9 cuatro pasos hacia donde mira
+C 0x9bbc sin salirse por la izquierda
+C 0x9bbe sin tocar la pared
+C 0x9bc2 ni por la derecha
+C 0x9bc8 cuatro medias casillas
+C 0x9bca la X de Jackie, en medias casillas
+C 0x9bcd al suelo
+C 0x9bcf la Y de Jackie; 0x68 es el suelo
+C 0x9bd2 la figura del que ha lanzado
+C 0x9bd4 la figura 2D
+C 0x9bd7 la caida
+C 0x9bdc tendido
+C 0x9bdf quita 20
+C 0x9be4 el golpe
+C 0x9be7 rebota
+C 0x9be9 arqueado: rebota
+C 0x9bec un rato
+C 0x9bf4 tendido otra vez
+C 0x9bf7 y otro golpe
+C 0x9bfa suelto
+C 0x9bfb 0 suelto, 1 cogido por el cuello, 2 levantado en vilo
+C 0x9bfe y si saltaba o daba la voltereta, ya no
+C 0x9c01 por donde va el salto; 0, no salta
+C 0x9c04 el turno se acaba ahi
+C 0x9c07 Jackie, con los brazos encogidos
+C 0x9c0c quita 5 cada turno
+C 0x9c11 el, con los brazos arriba
+C 0x9c13 la figura 27
+C 0x9c1e 0 suelto, 1 cogido por el cuello, 2 levantado en vilo
+C 0x9c21 Jackie, encima de su cabeza
+C 0x9c24 la X de Jackie, en medias casillas
+C 0x9c27 17 puntos mas arriba
+C 0x9c29 la Y de Jackie; 0x68 es el suelo
+C 0x9c2c hacia donde mira el enemigo
+C 0x9c32 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9c35 cuantos turnos van
+C 0x9c39 en el ultimo de los ocho...
+C 0x9c3b todavia no
+C 0x9c3d hacia donde mira el enemigo
+C 0x9c40 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9c43 ...quita 30
+C 0x9c48 y ademas le lanza: otros 20
+C 0x9c4b Jackie, arqueado
+C 0x9c4d la figura 0F
+C 0x9c50 los brazos arriba
+C 0x9c52 la figura 2C
+C 0x9c58 ocho turnos hacia atras
+C 0x9c5c hacia atras
+C 0x9c5f y ocho hacia delante
+C 0x9c61 hacia delante
+C 0x9c64 lo primero, el fondo que tapaba
+C 0x9c69 la energia del enemigo
+C 0x9c6c con menos de 60, huye
+C 0x9c6e y no pelea hasta recuperarse
+C 0x9c70 acaba de tirar una estocada
+C 0x9c75 ahora se recoge
+C 0x9c78 estaba con la espada en alto?
+C 0x9c7a no
+C 0x9c7d baja la espada: figura 3B
+C 0x9c7e la figura 3B
+C 0x9c84 si mira hacia Jackie
+C 0x9c87 no: tajo al aire
+C 0x9c8a lo que hay entre los dos, en medias casillas
+C 0x9c8d a dos medias casillas...
+C 0x9c8f a tiro
+C 0x9c91 ...o a tres
+C 0x9c93 no llega
+C 0x9c96 y Jackie en el suelo
+C 0x9c9b esta saltando
+C 0x9c9e y ni tumbado ni arqueado
+C 0x9ca7 le pasa por encima
+C 0x9caa le da
+C 0x9cad quita 40
+C 0x9cb0 una de cada dos veces
+C 0x9cb5 no: como si estuviera pegado
+C 0x9cb7 si le tiene delante
+C 0x9cba no
+C 0x9cbc la Y de Jackie; 0x68 es el suelo
+C 0x9cc1 esta en el aire
+C 0x9cc3 la figura de Jackie, sin contar el lado
+C 0x9ccc agachado: no se molesta
+C 0x9cce levanta la espada: caera en el turno siguiente
+C 0x9cd0 el aviso
+C 0x9cd9 hacia donde mira el enemigo
+C 0x9cdc le tiene delante
+C 0x9cde si no, se vuelve
+C 0x9ce1 hacia donde mira el enemigo
+C 0x9ce4 y anda hacia atras
+C 0x9ce8 si no se sale
+C 0x9ceb figuras 22 y 23, la espada en alto
+C 0x9cf2 una y otra
+C 0x9cf6 la figura del enemigo, sin contar el lado
+C 0x9cf9 la hoja no se ve: va en la figura
+C 0x9cfc guarda el fondo y la pinta
+C 0x9d02 la Y de Jackie; 0x68 es el suelo
+C 0x9d05 si Jackie esta en el aire, cuenta una mas
+C 0x9d07 lo que hay entre los dos, en medias casillas
+C 0x9d0d a catorce o mas
+C 0x9d0f lejos
+C 0x9d12 de diez a trece: a tiro de estocada
+C 0x9d14 a tiro de estocada
+C 0x9d18 pegados
+C 0x9d1c a dos o tres, el tajo
+C 0x9d1e a cuatro
+C 0x9d20 de cinco a nueve
+C 0x9d23 le da la espalda: se vuelve
+C 0x9d25 cuantos turnos van
+C 0x9d28 16 turnos se acerca y 16 se aparta
+C 0x9d2a se aparta
+C 0x9d2d se acerca
+C 0x9d2f la X del enemigo, en medias casillas
+C 0x9d32 contra la pared de la derecha...
+C 0x9d34 ...se vuelve a la izquierda
+C 0x9d36 si
+C 0x9d38 contra la de la izquierda...
+C 0x9d3a ...a la derecha
+C 0x9d42 hacia donde mira el enemigo
+C 0x9d46 y anda un paso
+C 0x9d49 ocho turnos si y ocho no
+C 0x9d4e se aparta
+C 0x9d51 hacia donde mira el enemigo
+C 0x9d58 si mira hacia Jackie, se acerca
+C 0x9d5b si no, se vuelve
+C 0x9d61 hacia donde mira el enemigo
+C 0x9d67 hacia donde mira el enemigo
+C 0x9d6a sin moverse
+C 0x9d72 si le da la espalda, se vuelve
+C 0x9d74 la Y de Jackie; 0x68 es el suelo
+C 0x9d77 Jackie en el aire: otra cuenta
+C 0x9d79 en el aire
+C 0x9d7b la figura de Jackie, sin contar el lado
+C 0x9d7e agachado o tendido, la espada pasa por encima...
+C 0x9d85 ni agachado ni tendido
+C 0x9d87 ...y la mitad de las veces espera
+C 0x9d8c espera
+C 0x9d8f o se mueve
+C 0x9d92 la espada tiene que estar horizontal
+C 0x9d96 ya lo esta
+C 0x9d99 si no, este turno la baja
+C 0x9d9f casi siempre
+C 0x9da5 no se decide
+C 0x9da8 ESTOCADA: a fondo, con la figura 1F
+C 0x9daa la figura del enemigo, sin contar el lado
+C 0x9dad la figura 1F y la hoja 21
+C 0x9db3 quita 40...
+C 0x9db5 ochenta en total
+C 0x9db8 ...y otros 40
+C 0x9dc0 un rato
+C 0x9dc6 al turno siguiente se recoge
+C 0x9dc9 la espada del tercero: 0 levantada, 1 horizontal
+C 0x9dcc la espada tiene que estar levantada
+C 0x9dcd ya lo esta
+C 0x9dcf si no, la levanta
+C 0x9dd2 la fiereza: la mitad de la escena, mas 1
+C 0x9dd8 no se decide
+C 0x9ddb la misma figura, con la hoja hacia arriba
+C 0x9ddd la figura del enemigo, sin contar el lado
+C 0x9de0 la figura 1F y la hoja 20
+C 0x9de6 en plena voltereta...
+C 0x9dee ...no le da
+C 0x9df3 ni si va muy alto
+C 0x9df8 por debajo de 80 en pantalla, por encima de el
+C 0x9dfb ochenta
+C 0x9dfe lo que hay entre los dos, en medias casillas
+C 0x9e01 lejos
+C 0x9e05 hacia donde mira el enemigo
+C 0x9e0c lo que hay entre los dos, en medias casillas
+C 0x9e0f cuanto mas cerca...
+C 0x9e12 un paso
+C 0x9e14 ...mas a menudo da dos pasos en vez de uno
+C 0x9e19 cuanta menos energia, mas recula
+C 0x9e21 recula
+C 0x9e23 hacia donde mira el enemigo
+C 0x9e27 cuantos turnos van
+C 0x9e2a la espada, ocho turnos arriba y ocho abajo
+C 0x9e2e baja
+C 0x9e31 la espada del tercero: 0 levantada, 1 horizontal
+C 0x9e34 cuantos turnos van
+C 0x9e37 figuras 1B y 1C, una y una
+C 0x9e3e la figura del enemigo, sin contar el lado
+C 0x9e41 se mueve
+C 0x9e44 guarda el fondo y la pinta
+C 0x9e4a la Y de Jackie; 0x68 es el suelo
+C 0x9e4d saltando no le da
+C 0x9e4f saltando: no hay golpe
+C 0x9e52 la figura de Jackie, sin contar el lado
+C 0x9e55 de la figura B a la 10 esta agachado...
+C 0x9e5b ...y tampoco
+C 0x9e5e lo que quita el golpe que tira el enemigo en este turno
+C 0x9e61 no ha pegado
+C 0x9e62 nada que cobrar
+C 0x9e66 si esta a tiro
+C 0x9e69 suena aunque no llegue
+C 0x9e6f 208: por debajo, y ademas corta la lista de sprites
+C 0x9e71 la Y de Jackie; 0x68 es el suelo
+C 0x9e75 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9e78 mira a la derecha?
+C 0x9e7b la figura de Jackie, sin contar el lado
+C 0x9e81 las mismas figuras, del reves
+C 0x9e83 la figura con el lado ya sumado
+C 0x9e87 la X de Jackie, en medias casillas
+C 0x9e8b la Y de Jackie; 0x68 es el suelo
+C 0x9e90 cuatro sprites, en verde
+C 0x9e94 la patada hacia atras...
+C 0x9e96 no era esa
+C 0x9e98 ...le deja mirando al otro lado
+C 0x9e9b el lado contrario al que mira
+C 0x9ea1 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9ea4 y de paso, la barra
+C 0x9ea7 y vuelve
+C 0x9eab la energia de Jackie, de 0 a 0xC7
+C 0x9eaf hasta 199 vale
+C 0x9eb1 vale
+C 0x9eb3 de 199 a 209 es que se ha pasado
+C 0x9eb5 por debajo de cero
+C 0x9ebb y mas, que ha bajado de cero
+C 0x9ebc la energia de Jackie, de 0 a 0xC7
+C 0x9ec4 la energia de Jackie, de 0 a 0xC7
+C 0x9ec9 sigue en pie
+C 0x9eca al suelo
+C 0x9ecc si Jackie esta en el suelo
+C 0x9ed0 la X de Jackie, en medias casillas
+C 0x9ed6 pared de la izquierda
+C 0x9ed9 pared de la derecha
+C 0x9eda la X de Jackie, en medias casillas
+C 0x9ede la X de Jackie, en medias casillas
+C 0x9ee2 la X del enemigo, en medias casillas
+C 0x9ee9 siempre positiva
+C 0x9eed al reves
+C 0x9ef2 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9ef6 la X del enemigo, en medias casillas
+C 0x9efa la X de Jackie, en medias casillas
+C 0x9f00 se ha salido: no esta por ahi
+C 0x9f05 esta
+C 0x9f0a Z: no le encuentra
+C 0x9f0b el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9f0f no ha pegado
+C 0x9f10 la Y de Jackie; 0x68 es el suelo
+C 0x9f15 solo con los pies a la altura del suelo
+C 0x9f16 guarda la X y el lado
+C 0x9f1a hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9f21 no mira hacia el
+C 0x9f24 los dos punetazos...
+C 0x9f29 el de un brazo
+C 0x9f2d ni el del otro
+C 0x9f2f ...pasan por encima del que esta agachado
+C 0x9f34 el primero, agachado
+C 0x9f38 el tercero, de rodillas
+C 0x9f3c el segundo, agachado
+C 0x9f3e y en el suelo no hay golpe que valga, salvo pisarle
+C 0x9f43 el primero, tendido
+C 0x9f47 el tercero, tendido
+C 0x9f4b el segundo, tendido
+C 0x9f4d la espada en guardia...
+C 0x9f55 ...o la patada del segundo
+C 0x9f57 le ponen mas lejos o mas cerca
+C 0x9f59 hacia donde mira el enemigo
+C 0x9f61 un paso hacia donde mira
+C 0x9f65 solo para esta cuenta
+C 0x9f69 la X del enemigo, en medias casillas
+C 0x9f6f a menos de tres, nada
+C 0x9f71 pegados no hay golpe
+C 0x9f73 a cinco o mas, tampoco
+C 0x9f75 no llega
+C 0x9f77 el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9f7b golpe - 1
+C 0x9f7c por tres
+C 0x9f81 que enemigo es: 0, 1 o 2, el piso menos 1
+C 0x9f84 y el enemigo: que casilla de la tabla
+C 0x9f86 la tabla de lo que quita cada golpe
+C 0x9f8b se lo quita
+C 0x9f8e ha dado
+C 0x9f91 punetazo: 3 decenas
+C 0x9f94 el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9f97 el normal...
+C 0x9f99 tres
+C 0x9f9b ...y el del aire
+C 0x9f9f las patadas, 5
+C 0x9fa5 repone la X y el lado
+C 0x9fa6 hacia donde mira Jackie: 1 derecha, FF izquierda
+C 0x9faa la X del enemigo, en medias casillas
+C 0x9fad gastado
+C 0x9fae el golpe de Jackie en este turno: 1 punetazo, 2 patada, 3 patada atras, 4 punetazo en el aire, 5 patada en el aire
+C 0x9fb2 la Y de Jackie; 0x68 es el suelo
+C 0x9fb7 esta saltando
+C 0x9fb8 la figura de Jackie, sin contar el lado
+C 0x9fc1 agachado
+C 0x9fc2 lo que hay entre los dos, en medias casillas
+C 0x9fc7 pegados no hay golpe
+C 0x9fca agachado
+C 0x9fcb y si se queda con poco, al suelo
+C 0x9fd0 la Y del enemigo
+C 0x9fd4 hacia donde mira el enemigo
+C 0x9fd7 mira a la derecha?
+C 0x9fda la figura del enemigo, sin contar el lado
+C 0x9fdf la del reves
+C 0x9fe2 la X del enemigo, en medias casillas
+C 0x9fe6 la Y del enemigo
+C 0x9fee el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0x9ff1 en el piso 1...
+C 0x9ff3 ...azul
+C 0x9ff5 lo pinta
+C 0x9ff8 en los otros, blanco
+C 0x9fff la energia con que empieza, y su tope
+C 0xa003 la energia del enemigo
+C 0xa009 ha bajado de cero
+C 0xa00c cabe
+C 0xa012 su tope
+C 0xa018 la energia del enemigo
+C 0xa01e la X del enemigo, en medias casillas
+C 0xa024 pared
+C 0xa027 pared
+C 0xa028 la X del enemigo, en medias casillas
+C 0xa02d que enemigo es: 0, 1 o 2, el piso menos 1
+C 0xa038 hacia donde mira el enemigo
+C 0xa03c la X de Jackie, en medias casillas
+C 0xa040 la X del enemigo, en medias casillas
+C 0xa043 casilla a casilla
+C 0xa044 fuera
+C 0xa046 hasta el borde de la pantalla
+C 0xa049 sigue mirando
+C 0xa04b esta
+C 0xa053 la X del enemigo, en medias casillas
+C 0xa05a la fila 13
+C 0xa05c lo que va a tapar
+C 0xa05f la figura del enemigo, sin contar el lado
+C 0xa065 hacia donde mira el enemigo
+C 0xa068 mira a la derecha?
+C 0xa06d la del reves
+C 0xa072 26 medias casillas de alto
+C 0xa074 blanco
+C 0xa078 las que llevan la espada en la figura
+C 0xa07a las figuras 22 en adelante no llevan hoja
+C 0xa07c cuatro casillas delante...
+C 0xa083 la X del enemigo, en medias casillas
+C 0xa086 en la estocada...
+C 0xa08f ...la hoja mas larga: 20 y 21
+C 0xa091 la espada del tercero: 0 levantada, 1 horizontal
+C 0xa094 levantada u horizontal
+C 0xa096 la Y del enemigo
+C 0xa09b el sprite
+C 0xa09f la figura del enemigo, sin contar el lado
+C 0xa0a4 la X del enemigo, en medias casillas
+C 0xa0a9 el piso: 0 la calle, 1 a 3 las peleas (FLOOR)
+C 0xa0ae en los otros no hay nada que reponer
+C 0xa0b0 la X del enemigo, en medias casillas
+C 0xa0b7 cuatro filas de cinco casillas
+C 0xa0c2 un paso a la derecha llega hasta la 0x2D
+C 0xa0c6 los demas, de 10 a 0x35
+C 0xa0cc pared
+C 0xa0cf pared
+C 0xa0d1 borra donde estaba
+C 0xa0d5 la X del enemigo, en medias casillas
+C 0xa0d9 la X del enemigo, en medias casillas
+C 0xa0df pared
+C 0xa0e2 pared
+C 0xa0e6 suena
+C 0xa0e8 volumen 0
+C 0xa0ec y vuelve
+C 0xa0f3 50 x paso
+C 0xa0f6 un paso, 50
+C 0xa0f9 mas 256
+C 0xa0fb a la propia tabla del efecto
+C 0xa102 y suena
+C 0xa107 cinco casillas de alto, desde la fila 19
+C 0xa10f se vacia
+C 0xa117 cinco filas
+C 0xa119 cero: vacia
+C 0xa11d y se queda vacia
+C 0xa121 entre 5
+C 0xa124 rayas, de 0 a 39
+C 0xa129 y entre 8: filas llenas y resto
+C 0xa130 las filas llenas
+C 0xa133 se llena desde abajo, la fila 23
+C 0xa13a justa
+C 0xa140 la fila de encima, a medias
+C 0xa146 cuatro casillas de ancho
+C 0xa14d de esa raya para abajo
+C 0xa156 las cuatro
+C 0xa158 y las de abajo
+C 0xa15e hasta el final
+C 0xa163 llenas
+C 0xa165 llena entera
+C 0xa177 por donde sigue la musica en la proxima interrupcion
+C 0xa313 el rotulo de PONYCA
+C 0xa316 abajo a la derecha
+C 0xa319 rojo sobre azul claro
+C 0xa31b el rotulo
+C 0xa31e los letreros
+C 0xa321 todos seguidos
+C 0xa324 los puntos
+C 0xa327 los puntos, en decenas
+C 0xa32f el record
+C 0xa332 el record, en decenas
+C 0xa338 el nivel
+C 0xa343 dos cifras
+C 0xa349 las vidas
+C 0xa354 y lo que falta
+C 0xa357 lo que falta para llegar (DISTANCE)
+C 0xa35a un byte: hasta 255
+C 0xa3ee registro 4: tono, byte bajo
+C 0xa3f0 siempre 4
+C 0xa3f3 registro 5: el alto
+C 0xa3f8 registro 6: el ruido
+C 0xa3f9 A9: solo quedan los cinco bits bajos
+C 0xa3fb pasa de 31: el PSG se queda con 9
+C 0xa3fe registro 10: a todo volumen
+C 0xa405 ese rato
+C 0xa408 y calla
+C 0xa40f 0xA39A + 3 x A
+C 0xa41b la fila de la tabla
+C 0xa41e C3: verde oscuro sobre el verde claro del campo
+C 0xa423 y al campo
+C 0xa428 todos estan entre 0xEE00 y 0xEEFF
+C 0xa435 33: verde claro liso, el del campo
+C 0xa43a lo borra
+C 0xa43f el arbol, o la moto, que se mira
+C 0xa447 el arbol, o la moto, que se mira
+C 0xa44d su X
+C 0xa452 su fase, de 1 a 16
+C 0xa459 la Y, segun la fase
+C 0xa462 cinco fases por tamano
+C 0xa465 A / 5
+C 0xa46b figuras 72 a 75: cuatro tamanos
+C 0xa46f el arbol, o la moto, que se mira
+C 0xa472 el grupo de sprites, detras del de Jackie
+C 0xa478 y el color, uno por moto: 4, 5, 5, 6, 6
+C 0xa47a y vuelve
+C 0xa480 las teclas
+C 0xa486 HIT SPACE TO START
+C 0xa48f de 1 a 4 y vuelta a 0
+C 0xa492 no
+C 0xa499 guarda la cuenta
+C 0xa49b el paso 4...
+C 0xa49d ...es el salto, figura 30
+C 0xa49f si
+C 0xa4a2 los demas, corriendo: 84 a 87
+C 0xa4a6 los sprites de Jackie
+C 0xa4a9 la barra (aunque se haya elegido joystick)
+C 0xa4ad ya
+C 0xa4af un rato
+C 0xa4b5 el paso siguiente
+C 0xa4b7 fuera el muneco
+C 0xa4ba seguira en 0xA4C0, con la calle ya pintada por el BASIC
+C 0xa4bd al BASIC, a que pinte la calle
+C 0xa4c3 los ocho arboles, fuera
+C 0xa4c8 los ocho huecos
+C 0xa4ca los pasos de la calle
+C 0xa4cd la mitad de los pasos: se cuenta y nadie lo lee
+C 0xa4d0 5 x nivel...
+C 0xa4d7 ...mas 5: 10 en el nivel 1
+C 0xa4d9 lo que falta para llegar (DISTANCE)
+C 0xa4dc Jackie, en el centro
+C 0xa4de la X de Jackie, en medias casillas
+C 0xa4ea las seis motos y sus X, a cero
+C 0xa4ef las doce
+C 0xa4f1 en el suelo
+C 0xa4f7 la melodia de empezar
+C 0xa4fa y a correr
+C 0xa4fd los pasos de la calle
+C 0xa501 los pasos de la calle
+C 0xa504 uno si y otro no...
+C 0xa506 par
+C 0xa508 ...otra cuenta, que nadie mira
+C 0xa50c la mitad de los pasos: se cuenta y nadie lo lee
+C 0xa50f los pasos de la calle
+C 0xa512 cada 64 pasos...
+C 0xa515 el kilometro sigue
+C 0xa518 lo que falta para llegar (DISTANCE)
+C 0xa51b ...un kilometro menos
+C 0xa51d lo que falta para llegar (DISTANCE)
+C 0xa520 el de despues de cero acaba la calle
+C 0xa523 COMPLETE.
+C 0xa526 COMPLETE.
+C 0xa529 y la melodia corta
+C 0xa532 los letreros
+C 0xa538 en verde
+C 0xa53a la figura 3D: andando hacia la izquierda
+C 0xa53d arriba a la izquierda
+C 0xa540 la pinta
+C 0xa543 y la 1, hacia la derecha
+C 0xa548 y la otra
+C 0xa54b ocho figuras hacia la derecha...
+C 0xa550 ...y las mismas hacia la izquierda, por turnos
+C 0xa559 figura, x e y
+C 0xa564 la x lleva 9 de mas
+C 0xa568 y la y, uno de menos
+C 0xa56b en verde (color 2)
+C 0xa570 las ocho
+C 0xa573 la barra
+C 0xa576 a la escena siguiente
+C 0xa57f unos segundos con cada juego
+C 0xa581 las otras ocho
+C 0xa583 un rato
+C 0xa58c cada 16 pasos, los arboles
+C 0xa58f entre 16
+C 0xa592 le toca
+C 0xa594 los otros 15, a cambio, esperan lo mismo que cuesta moverlos
+C 0xa59d solo en el ultimo kilometro aparece el edificio
+C 0xa5a1 queda camino
+C 0xa5a5 en cuatro pasos
+C 0xa5aa al empezarlo, el pequeno
+C 0xa5ac a la mitad y a los tres cuartos...
+C 0xa5b0 ...el grande: 8 x 11 casillas
+C 0xa5b7 al cuarto...
+C 0xa5b9 en el cuarto justo
+C 0xa5bb ...el mediano
+C 0xa5c3 dos casillas por tres
+C 0xa5c9 A7: amarillo oscuro sobre el azul claro del cielo
+C 0xa5cb a la vista
+C 0xa5d2 el hueco del arbol que se mira
+C 0xa5d5 el arbol, o la moto, que se mira
+C 0xa5d8 el hueco
+C 0xa5da ya hay arbol
+C 0xa5dc en el ultimo kilometro no salen mas
+C 0xa5e0 queda libre
+C 0xa5e2 si no, uno de cada cinco
+C 0xa5e7 no
+C 0xa5e9 el arbol, o la moto, que se mira
+C 0xa5ec solo salen arboles si...
+C 0xa5f3 el hueco del arbol que se mira
+C 0xa5f6 ...el hueco de antes esta ocupado
+C 0xa5f9 no: que salgan en fila
+C 0xa5fb a un lado o al otro
+C 0xa601 el primero de la izquierda
+C 0xa605 o el primero de la derecha
+C 0xa609 borra el de antes
+C 0xa60d con el verde del campo
+C 0xa610 un paso mas cerca
+C 0xa611 el 5 ya es de la otra fila...
+C 0xa613 sale por el borde
+C 0xa615 ...y el 9 no existe: ha pasado de largo
+C 0xa619 quita ese hueco
+C 0xa61c el hueco del arbol que se mira
+C 0xa622 y corre los demas de su fila
+C 0xa62a corre uno
+C 0xa62f el ultimo queda libre
+C 0xa631 y mira otra vez el mismo sitio
+C 0xa634 el arbol, o la moto, que se mira
+C 0xa639 apunta la fase
+C 0xa63d y lo pinta
+C 0xa640 el hueco del arbol que se mira
+C 0xa643 el arbol, o la moto, que se mira
+C 0xa648 los ocho
+C 0xa64a otro
+C 0xa64c la fila 7, el horizonte:
+C 0xa650 C7: verde oscuro sobre azul claro
+C 0xa652 en camino
+C 0xa654 o amarillo oscuro, cuando ya se ve el edificio
+C 0xa659 la fila entera
+C 0xa65f esta saltando?
+C 0xa664 no
+C 0xa666 el paso siguiente
+C 0xa668 cuatro
+C 0xa66a sigue en el aire
+C 0xa66c y al suelo
+C 0xa673 el ruido del salto
+C 0xa679 su altura en este paso
+C 0xa681 la X de Jackie, en medias casillas
+C 0xa685 la figura 30, en el aire
+C 0xa687 los sprites de Jackie
+C 0xa68f izquierda
+C 0xa691 no
+C 0xa693 la X de Jackie, en medias casillas
+C 0xa696 hasta la 9
+C 0xa698 en el borde
+C 0xa69b la X de Jackie, en medias casillas
+C 0xa6a1 derecha
+C 0xa6a3 no
+C 0xa6a5 la X de Jackie, en medias casillas
+C 0xa6a8 hasta la 0x2F
+C 0xa6aa en el borde
+C 0xa6ad la X de Jackie, en medias casillas
+C 0xa6b0 el disparo
+C 0xa6b3 no
+C 0xa6b5 para que el disparo no se repita sin soltarlo
+C 0xa6b8 hay que soltarlo entre salto y salto
+C 0xa6b9 sin soltar no vale
+C 0xa6bb los pasos de la calle
+C 0xa6be y solo en los pasos pares
+C 0xa6c0 en el impar no: habra que esperar al siguiente
+C 0xa6c4 apunta que esta apretado
+C 0xa6c7 por donde va el salto; 0, no salta
+C 0xa6cc suelto
+C 0xa6cf sigue apretado
+C 0xa6d2 para que el disparo no se repita sin soltarlo
+C 0xa6d5 corriendo
+C 0xa6db los pasos de la calle
+C 0xa6de cuatro figuras: 84 a 87
+C 0xa6e2 corriendo
+C 0xa6e5 en los pasos pares...
+C 0xa6e7 en los impares, nada
+C 0xa6e9 ...se oye la pisada
+C 0xa6ef un chasquido
+C 0xa6f2 turnos hasta que pueda salir otra moto
+C 0xa6f6 ya puede
+C 0xa6f8 falta uno menos para que pueda salir otra
+C 0xa6f9 turnos hasta que pueda salir otra moto
+C 0xa6fd el arbol, o la moto, que se mira
+C 0xa703 la fase de esta
+C 0xa708 ya corre
+C 0xa70a no toca todavia
+C 0xa70e la siguiente
+C 0xa711 en el ultimo kilometro ya no salen
+C 0xa715 no salen mas
+C 0xa718 cuatro veces los kilometros...
+C 0xa71a ...mas 20: cuanto menos falta, mas motos. En un byte: con 59 km da 0, y sale siempre
+C 0xa71f esta vez no
+C 0xa728 tres pasos hasta la siguiente
+C 0xa72a turnos hasta que pueda salir otra moto
+C 0xa72d de 0 a 7: lo que se abrira
+C 0xa732 cuanto se abre
+C 0xa733 de 0 a 7...
+C 0xa73c ...mas 108: sale por el centro del horizonte
+C 0xa73e la X
+C 0xa73f a un lado o al otro
+C 0xa748 y el lado
+C 0xa750 una fase mas
+C 0xa752 dieciseis
+C 0xa754 sigue
+C 0xa756 ha pasado
+C 0xa758 calla el motor
+C 0xa75f y esconde sus sprites
+C 0xa767 la figura 0 sin color: no se ve
+C 0xa76c el ruido del motor:
+C 0xa770 mas volumen cuanto mas cerca
+C 0xa773 y mas grave
+C 0xa77a cada moto pisa a la anterior: suena la ultima
+C 0xa77d la fase
+C 0xa787 lo que se abre...
+C 0xa791 ...por la fase
+C 0xa794 entre nueve
+C 0xa797 X = centro mas o menos fase x apertura / 9
+C 0xa7a2 a la izquierda...
+C 0xa7a4 0: izquierda
+C 0xa7a6 ...o a la derecha
+C 0xa7af el arbol, o la moto, que se mira
+C 0xa7ba en la fase 15 esta a la altura de Jackie
+C 0xa7bc no
+C 0xa7be si va saltando, le pasa por debajo
+C 0xa7c2 se libra
+C 0xa7c4 la X de Jackie en puntos
+C 0xa7c9 menos la de la moto
+C 0xa7ca a menos de 8 puntos por un lado y otro
+C 0xa7ce le da
+C 0xa7d0 el arbol, o la moto, que se mira
+C 0xa7d4 cinco motos
+C 0xa7dc la X de Jackie, en medias casillas
+C 0xa7e2 la figura 6C: de cabeza
+C 0xa7e4 en el sitio, un poco mas abajo
+C 0xa7ea una vida menos
+C 0xa7ee las vidas que quedan, contando la que se juega
+C 0xa7f4 las vidas que quedan, contando la que se juega
+C 0xa7f8 la ultima
+C 0xa7fb sigue donde estaba
+C 0xa800 por donde sigue la musica en la proxima interrupcion
+C 0xa803 a 0xA804 la primera vez, y despues a 0xA888
+C 0xa804 0: una octava mas grave
+C 0xa805 0, las notas suenan una octava mas graves
+C 0xa80b trozo A
+C 0xa811 otra vez
+C 0xa814 el segundo trozo
+C 0xa817 trozo B
+C 0xa81a y su final
+C 0xa81d trozo C
+C 0xa820 otra vez
+C 0xa823 A
+C 0xa829 y A
+C 0xa82f B
+C 0xa832 con otro final
+C 0xa835 trozo D
+C 0xa838 A no es cero: la segunda parte suena una octava mas aguda
+C 0xa83e dos veces
+C 0xa841 E, otra vez
+C 0xa847 el cierre
+C 0xa84a trozo F
+C 0xa84d y vuelta a empezar
+C 0xa85e el FF?
+C 0xa863 DE = por donde va
+C 0xa867 la nota
+C 0xa86b y los cuadros que dura
+C 0xa86e guarda a donde hay que volver
+C 0xa86f a que trozo de la partitura se vuelve
+C 0xa873 la voz 1
+C 0xa876 la 2 empieza detras del FF
+C 0xa879 por donde va la voz 2
+C 0xa87c la primera nota de cada una
+C 0xa87f nota y duracion
+C 0xa885 las de la otra
+C 0xa888 un cuadro menos para la voz 1
+C 0xa88c cuadros que le quedan
+C 0xa88f aun suena
+C 0xa891 la nota siguiente
+C 0xa897 FF: se queda callada hasta que acabe la otra
+C 0xa89b calla un cuadro, para separar las notas
+C 0xa89f volumen 0 en el canal B
+C 0xa8a2 por donde va la voz 1
+C 0xa8a8 la nota nueva
+C 0xa8ad la nota de la voz 1
+C 0xa8b0 registros 2 y 3: canal B
+C 0xa8b5 cuadros que le quedan
+C 0xa8b9 cuadros que le quedan
+C 0xa8bc aun suena
+C 0xa8be por donde va la voz 2
+C 0xa8c4 FF: el trozo se ha acabado
+C 0xa8c8 calla un cuadro
+C 0xa8cc volumen 0 en el canal C
+C 0xa8cf por donde va la voz 2
+C 0xa8d5 la nota nueva
+C 0xa8da la nota de la voz 2
+C 0xa8dd registros 4 y 5: canal C
+C 0xa8e2 la proxima interrupcion entrara por aqui
+C 0xa8e5 por donde sigue la musica en la proxima interrupcion
+C 0xa8e9 a que trozo de la partitura se vuelve
+C 0xa8ec a la llamada siguiente de 0xA804
+C 0xa8f0 la octava
+C 0xa8f6 el doble de periodo: una octava mas grave
+C 0xa901 la mezcla que haya
+C 0xa906 no toca el canal A ni el ruido C, que son de los efectos
+C 0xa908 abre los tonos B y C
+C 0xa90d abre los dos canales
+C 0xa910 volumen 10 para los dos
+C 0xa914 el canal B
+C 0xa918 y el C
+C 0xb580 los letreros de la portada
+C 0xb583 todos
+C 0xb586 0 en el recado: nadie ha apretado la barra
+C 0xb587 el recado para el BASIC: 255 seguir, 1 el disparo, 0 volver a la portada
+C 0xb58a 256 vueltas
+C 0xb58e la barra
+C 0xb590 1: a jugar
+C 0xb592 el recado para el BASIC: 255 seguir, 1 el disparo, 0 volver a la portada
+C 0xb596 cada una, un rato
+C 0xb59c 256 veces
+C 0xb59f SPARTAN X, BARCELONA IN SPAIN y SILVIA
+C 0xb5a2 los tres
+C 0xb5a5 el arbol grande, 0xEE4E
+C 0xb5a8 columna 6, fila 11
+C 0xb5ab verde sobre azul claro
+C 0xb5ad un arbol
+C 0xb5b0 y otro en la columna 22
+C 0xb5b2 y otro
+C 0xb5b5 ella, de pie: figura 7A
+C 0xb5b8 hacia el centro
+C 0xb5bb quieta
+C 0xb5be el sale por la izquierda
+C 0xb5c1 figuras 1 a 4
+C 0xb5c9 de azul
+C 0xb5cb en los sprites del enemigo
+C 0xb5cf ha llegado hasta ella
+C 0xb5d1 todavia no
+C 0xb5d3 se la lleva: figura 7F, en brazos
+C 0xb5d6 encima de el
+C 0xb5d9 y borra el letrero
+C 0xb5e2 el final del paseo
+C 0xb5e6 al dar el primer paso...
+C 0xb5ec ...la melodia
+C 0xb5f0 un paso mas
+C 0xb5f4 un rato
+C 0xb5f9 HELP!
+C 0xb5ff y otra melodia
+C 0xb602 y se queda ahi
+C 0xb605 fuera los sprites
+C 0xb672 grupo 0
+C 0xb677 sin perder B

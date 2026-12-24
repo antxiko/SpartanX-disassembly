@@ -1,0 +1,9 @@
+0x9000  # USR(0) de la linea 120: DEFUSR=&H9000
+0xB580  # USR1 de la linea 110
+0xB59F  # USR2 de la linea 110
+0x93FD  # tramo siguiente: ld de / jp 0x9093 en 0x91C5 lo deja en 0x8FF0 y el BASIC (linea 170) lo pone en DEFUSR
+0x945D  # tramo siguiente: ld de / jp 0x9093 en 0x9457 lo deja en 0x8FF0 y el BASIC (linea 170) lo pone en DEFUSR
+0xA4C0  # tramo siguiente: ld de / jp 0x9093 en 0xA4BA lo deja en 0x8FF0 y el BASIC (linea 170) lo pone en DEFUSR
+0xA800  # 0x951B lo pone en H.TIMI (0xFDA0) detras del C3 de 0x9516: se llama en cada interrupcion
+0xA804  # destino del jp (hl) de 0xA803: lo pone 0xA174 en 0xA858
+0xA888  # destino del jp (hl) de 0xA803: lo pone 0xA8E4 en 0xA858
