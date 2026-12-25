@@ -4,7 +4,7 @@
 
 ## Who owns what
 
-**The game is not ours.** *Spartan X* is a **Pony** game (1983) for the MSX. All rights over the game remain with
+**The game is not ours.** *Spartan X* is a game by **Pony Inc.** (1985, Ponyca label) for the MSX. All rights over the game remain with
 their holders.
 
 **What is ours** are the tools in this repository, the comments in the listing,
